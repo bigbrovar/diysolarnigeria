@@ -40,6 +40,7 @@ export default defineConfig({
         { label: 'Tubular batteries', items: [{ autogenerate: { directory: 'tubular-batteries' } }] },
         { label: 'Wiring and protection', items: [{ autogenerate: { directory: 'wiring-and-protection' } }] },
         { label: 'Appliances and loads', items: [{ autogenerate: { directory: 'appliances' } }] },
+        { label: 'Buying guide', items: [{ autogenerate: { directory: 'buying' } }] },
         { label: 'Monitoring', items: [{ autogenerate: { directory: 'monitoring' } }] },
       ],
     }),
