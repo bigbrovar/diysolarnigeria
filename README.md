@@ -139,6 +139,7 @@ The device-level wiring drawings in `wiki/src/diagrams/anor/` (fuses, surge prot
 - Anything taken from outside the group goes in its own section at the end of the article, marked as such, with a link to the source.
 - The disclaimer at the bottom of every page comes from `wiki/src/components/Footer.astro`. The full text is `wiki/src/content/docs/about/disclaimer.md`.
 - No selling. The group's no-commercial rule applies here too.
+- Brands may be named where a contributor recommends one from his own use, or where the brand is integral to the topic, especially well-known ones. A product's limits may be stated where that helps people use it well. Criticism of a brand for its own sake is left out, and so are sellers' names.
 - **Never commit a raw Telegram export.** It contains every member's posts.
 
 ## Put it on Cloudflare

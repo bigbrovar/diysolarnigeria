@@ -67,7 +67,7 @@ His fix is to calibrate the BMS voltage against an accurate meter. A multimeter 
 
 bigbrovar's notes from 2024:
 
-- JK and JBD are generally well regarded for reliability. Daly has a weaker reputation for durability.
+- JK and JBD are generally well regarded for reliability.
 - JK is often preferred for its 2 A active balancer. JBD has a 0.3 A passive balancer, though it is considered easier to use and has a longer Bluetooth range.
 - The JK inverter BMS can talk to many inverters, and has CAN ports for linking battery packs and for monitoring.
 
