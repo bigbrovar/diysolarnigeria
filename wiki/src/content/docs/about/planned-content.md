@@ -1,5 +1,5 @@
 ---
-title: Planned contents
+title: Planned content
 description: The proposed category tree for the wiki, with the amount of source material behind each category.
 sidebar:
   order: 2

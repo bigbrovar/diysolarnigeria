@@ -32,6 +32,26 @@ bigbrovar's method:
 | 1,500 W | 24 V | 62.5 A | 150 V / 70 A fits. An 80 A or 100 A model leaves room to upgrade. |
 | 4,000 W | 48 V | 83 A | 150 V / 100 A fits. |
 
+## How many panels in series
+
+The array's voltage has to sit well above the battery's. bigbrovar's explanation for a 48 V system:
+
+- A 48 V lithium battery charges to about 56 to 58 V. To charge it properly the array should deliver at least about 80 V. The gap covers voltage lost in the cable and to heat, and gives the MPPT room to work.
+- Two panels in series give about 80 V. With ten panels that would mean five strings in parallel, which is a lot of current. High current needs thick, expensive cable. The better design moves the power at higher voltage and lower current.
+- The controllers built into most hybrid inverters need a minimum of about 120 V to track properly, and many accept up to 450 V. Check both figures for yours.
+
+So the number in series is set from both ends: enough panels to clear the controller's minimum with room to spare, and few enough that the cold-morning Voc stays under its maximum.
+
+## Mixing different panels in one string
+
+In a series string the current is set by the weakest panel. bigbrovar worked this out for his own case, one 600 W panel in a string with 590 W panels of a different brand:
+
+- The 600 W panel had the higher rated current (about 18 A against about 14 A), so in the string it was held to about 14 A.
+- Running below its own best current, its voltage rose a little, so not all the difference was lost.
+- He estimated the loss at about 35 W from that one panel.
+
+His conclusion was that one odd panel among several costs little. Compare the label figures of both panels before you mix them, because the loss grows with the gap between their currents and with the number of odd panels.
+
 ## The battery sets the real limit
 
 A controller that can accept your array does not mean your battery can accept what the controller delivers. bigbrovar's advice to a member who wanted fifteen 550 W panels on a 48 V tubular bank:

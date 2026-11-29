@@ -64,4 +64,38 @@ Niyi Solar on a point installers often get wrong:
 - An installer should **never make this bond inside an inverter**. If an inverter needs one, it is built in at the factory and certified.
 - If you want the protection of a bond while running off-grid, it has to be made outside the inverter, with a way to make sure it is disconnected when mains returns.
 
+bigbrovar made the same point on Nairaland, and added what he has seen on particular inverters. Some, including the Axpert and SRNE models he has used, have a built-in relay that bonds neutral to earth while the inverter runs off-grid and releases it when the grid returns. Others have no such relay, which leaves the neutral floating in off-grid mode. Check which kind yours is before any work is done on its output wiring.
+
 Getting this wrong is behind many nuisance trips and some dangerous installations. See also [Moving house loads onto the inverter](/wiki/wiring-and-protection/moving-loads-onto-the-inverter/).
+
+## Checks you can do yourself
+
+These do not replace a proper test. They tell you whether something is clearly wrong.
+
+1. **Multimeter.** Measure live to neutral, then live to earth, at a socket. Both should read about the same, around 230 V. bigbrovar measured 228 V on each.
+2. **Bulb.** Connect an incandescent bulb between live and neutral, then between live and earth. It should be equally bright on both. A clearly dimmer bulb on the earth side points to a poor earth path.
+3. **Independent test.** Have the earth measured with an earth tester. He paid about ₦15,000 for an assessment in 2024, and his reading was between 14 and 17 ohms.
+
+## When something is wrong
+
+Cases bigbrovar has answered on Nairaland:
+
+- **An appliance that gives a shock.** Have the earth tested, and check the socket's terminations with the multimeter and bulb checks above. Fit an RCD.
+- **Voltage on the neutral.** One person reported about 40 V on the neutral and planned to bury more rods to fix it. bigbrovar's answer: the voltage on the neutral is the real problem. Lowering the earth resistance to hide a fault is not a repair. Test for leakage to earth first.
+- **Leakage hidden by a good earth.** Current leaking to earth is still energy lost, even if nothing trips. An earth that has become energised is a serious hazard, because the metal body of every appliance is connected to it.
+
+In each case the RCD is the device that matters. It detects an imbalance between live and neutral and trips. Expect an RCD to trip often at first if the house wiring is poor. That is the RCD showing you a fault that was already there.
+
+## What Victron's wiring guide says
+
+*This section is from published sources, not from group posts.*
+
+Victron's Wiring Unlimited has a chapter on earth and electrical safety. Its points that bear on this page:
+
+- Earth wiring is essential to electrical safety, and both the wire and its connections must have low resistance.
+- An RCD must be mounted before the loads, which in practice means before the installation is split into groups of circuits.
+- A double neutral to earth link makes RCDs trip for no apparent reason. This is the published form of the one-bond rule above.
+
+Victron's own inverter/chargers have a ground relay for this purpose. Answers in Victron's community archive describe it: when the unit disconnects from its AC input, the neutral on its output is no longer earthed through the supply, so the relay closes and bonds the output neutral to earth at one point inside the unit.
+
+Sources: [Wiring Unlimited, ground, earth and electrical safety](https://www.victronenergy.com/media/pg/The_Wiring_Unlimited_book/en/ground,-earth-and-electrical-safety.html), [Victron community archive, grounding and the ground relay](https://communityarchive.victronenergy.com/questions/218447/grounding-of-grid-grid-assisted.html).

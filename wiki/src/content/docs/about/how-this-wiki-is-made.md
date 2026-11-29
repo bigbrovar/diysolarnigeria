@@ -22,6 +22,10 @@ Articles are written only from the posts of a small set of founding members:
 
 Questions from other members are restated in neutral words. Other members are not quoted or named.
 
+## Other places the posts come from
+
+Some articles also use bigbrovar's posts on Nairaland's long-running solar thread, where he has written since 2016 under the name bigrovar. The article says so where they are used.
+
 ## How an article is written
 
 1. The contributors' posts on one subject are gathered, often from several discussions months apart.

@@ -20,6 +20,16 @@ bigbrovar's guidance:
 - A flat panel faces no direction at all, and it produces about what a south-facing panel at 5° would.
 - If you cannot face due south, use the direction closest to south.
 
+## When direction starts to matter
+
+bigbrovar's rule of thumb:
+
+- **From 0° to about 5° of tilt,** direction hardly matters. The panels perform whichever way they face.
+- **Past about 10° of tilt,** direction starts to make a real difference, and south is better.
+- **If you cannot have south,** an east and west pair is the next best thing.
+
+A poor tilt costs more than a poor direction. A south-facing array at the wrong tilt will still generate badly.
+
 ## Check before the installer mounts anything
 
 Samil's advice is to settle this before installation, not after:
@@ -40,6 +50,10 @@ bigbrovar's own roof has no south face. It faces south-east (124° azimuth) and 
 | 2.2 kW second array | North-west | About 15% less |
 
 He keeps both on purpose. In rainy season the morning can be cloudy while the late afternoon is sunny, so the west-facing array covers for the east-facing one. The main array meets his daily need and the second is spare capacity for cloudy periods.
+
+## Mounting
+
+Getting the tilt right usually means rails that can be adjusted, and bigbrovar's experience is that these are hard to find locally. In 2023 he could not find a quality rail in Abuja at all. His explanation is lack of demand: buyers under cost pressure treat rails, cable and lugs as extras, and installers leave them out to offer a cheaper quote. Ask what the panels will be mounted on before you agree a price.
 
 ## A tool for the job
 
