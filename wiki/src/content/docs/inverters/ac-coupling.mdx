@@ -7,6 +7,8 @@ sidebar:
   order: 2
 ---
 
+import AcCoupling from '../../../components/AcCoupling.astro';
+
 *From posts by Niyi Solar and bigbrovar in the DIY Solar Nigeria group (June 2023 to February 2026) and by bigbrovar on Nairaland (September 2025), with published sources where marked.*
 
 **Can I add panels through a grid-tie or micro inverter instead of another charge controller?**
@@ -17,6 +19,12 @@ Yes, on an inverter that supports it. This is an advanced setup. Done properly i
 
 - **DC coupling** is the usual way. Panels feed a charge controller, which charges the battery. The inverter then turns battery power into AC for the house.
 - **AC coupling** puts a grid-tie inverter, or micro inverters, on the AC output of your battery inverter. The panels' power goes straight to the house loads as AC.
+
+## How it works, in three situations
+
+The reference system here is a Deye micro inverter on the AC output of a Victron MultiPlus-II, with a Victron charge controller on the DC side. Choose a situation to see where the power goes.
+
+<AcCoupling />
 
 ## Why do it
 
