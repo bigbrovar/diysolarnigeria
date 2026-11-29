@@ -1,8 +1,8 @@
 ---
 title: Surge protection (SPDs)
-description: Why surge protection matters on a solar system, the three types of SPD, where each goes, and what the ratings mean.
-contributors: [bigbrovar, Niyi Solar]
-discussed: December 2023, June 2024, July 2024, June 2025
+description: Why surge protection matters on a solar system, the three types of SPD, where each goes, what the ratings mean, and how bigbrovar wires his own.
+contributors: [bigbrovar]
+discussed: June 2024, July 2024, May 2025, June 2025, July 2025, May 2026
 sidebar:
   order: 5
 ---
@@ -10,15 +10,27 @@ sidebar:
 import Schematic from '../../../components/Schematic.astro';
 import WiringDrawing from '../../../components/WiringDrawing.astro';
 
-*From posts by bigbrovar, Niyi Solar. Discussed in the group: December 2023, June 2024, July 2024, June 2025.*
+*From posts by bigbrovar in the DIY Solar Nigeria group (June 2024 to May 2026) and on Nairaland (June and July 2024), with published sources where marked.*
 
 **Do I need surge protection, and where does it go?**
 
 ## Why it matters
 
-Your panels sit outside on the roof, joined to your inverter by a long cable. bigbrovar's point is that this makes them a route for lightning surges into the house. The surge does not need to be a direct strike. A nearby strike induces one in the cable.
+Your panels sit outside on the roof, joined to your inverter by a long cable. bigbrovar's point is that this makes them a route for lightning surges into the house. A surge that arrives on the solar cable can damage the charge controller and everything connected to it, including the battery's BMS and the inverter.
 
 His comparison: surge protection is like a seat belt and an airbag. It does not guarantee you survive the accident. It improves your chances.
+
+## What you are protecting against
+
+From his Nairaland posts:
+
+- **Direct strikes are rare, and nothing stops one.** No SPD or breaker protects against a direct hit.
+- **Most damage comes indirectly.** A nearby strike induces a surge in cables. Surges also arrive through the public supply, the panels, and aerial or satellite cables.
+- **Switching off a breaker is not protection.** It does not reliably stop the discharge from a nearby strike.
+- **Lightning is still not fully understood.** Opinions differ on the best protection, and there is no guaranteed solution.
+- **Active lightning protection is costly.** In 2021 he priced one active lightning conductor at over ₦1 million for the device alone.
+
+His recommendation is the affordable part: fit SPDs, keep the earth system sound, and expect no guarantee.
 
 ## Defence in depth
 
@@ -32,11 +44,11 @@ There is no single device that does the job. bigbrovar's order of priority:
 
 | Type | Where it goes | What it handles |
 |---|---|---|
-| Type 1 | Where power enters the building, or at the solar combiner box | The largest surges, including direct lightning. It brings a huge surge down to a smaller one. |
-| Type 2 | Close to the equipment it protects | Surges from nearby lightning, from motors switching, and from spikes in the public supply. It also takes what the Type 1 lets through and brings it down further. |
+| Type 1 | Where power enters the building, or at the solar combiner box | The largest surges. It brings a huge surge down to a smaller one, for example to about 5 kV. |
+| Type 2 | In the distribution board, close to the equipment it protects | Surges from nearby lightning, from motors switching, and from spikes in the public supply. It also takes what the Type 1 lets through and brings it down further, to about 1.5 kV. |
 | Type 3 | In surge-protected sockets and inside appliances | What is left after Type 2 |
 
-Each layer passes a smaller surge to the next.
+Each layer passes a smaller surge to the next. He points out that breakers work the same way: most appliances have their own short circuit protection, and you still put a breaker in front of them.
 
 ## Keep the layers apart
 
@@ -58,32 +70,34 @@ The same thinking applies to the equipment itself. An SPD protects best when it 
 
 This section is from manufacturers' guidance, not from group posts. See [Schneider Electric on the 10 m rule](https://www.se.com/ng/en/faqs/FA370836/) and this [guide to SPD coordination](https://viox.com/spd-coordination-cascading-guide/).
 
-## Choosing the ratings
+## Reading the label
 
-Niyi Solar's figures:
+The three figures bigbrovar tells people to check on an AC surge protector:
 
-| | Surge current rating | Protection level (Up) |
+| Figure | What it is | What he looks for on a 230 V supply |
 |---|---|---|
-| Type 1 | 40 to 65 kA | Coarser, for example 3,500 V |
-| Type 2 | 8 to 20 kA | Finer, 1,500 V or less |
+| Voltage rating (Uc) | The highest normal voltage the device will sit at | About 300 to 350 V |
+| Maximum discharge current (Imax) | The largest surge it can divert | Up to about 40 kA for a Type 2 |
+| Protection level (Up) | The voltage it lets through to your equipment | About 1.4 to 1.5 kV. Lower is better. |
 
-- **Up is the voltage the SPD lets through.** Lower is better for your equipment.
-- **Uc is the highest normal voltage it will sit at.** On a 230 V supply, an SPD with Uc 275 V gives finer protection than one with Uc 385 V.
-- **Properly, the choice follows a risk assessment** of the building: how exposed it is and what is at stake.
+His own devices: a Schneider iPRD40r Type 2 on the AC side, rated 350 V, and a Midnite 300 V DC surge protector on the panel side, where his array's open circuit voltage is about 150 V.
 
-An SPD wears out. Niyi Solar's guide is that one can typically take about 19 hits at half its rated surge current before it fails. If yours fails early, either it was hit harder than you think or it has been taking surges unnoticed for some time.
+Type 1 devices are hard to find in Nigeria. In 2025 he could not find one from the usual brands in the local market, and bought from an overseas marketplace. What he checked on the listing was a stated IEC 61643 standard. Do your own checks on anything bought that way.
 
-## Where it sits in the circuit
+## On the AC side
 
-Niyi Solar's order, from the source to the equipment:
+His grid input board, in order:
 
-**Supply → breaker → SPD → protected equipment**
+**Grid → over and under voltage protector → MCB → Type 2 SPD → MCB → a breaker for each inverter**
 
-The SPD goes upstream of what it protects, and its breaker goes upstream of the SPD.
+- The first breaker sits upstream of the surge protector.
+- The second protects the inverters if the surge protector is spent, or fails as a short circuit. The breaker trips and isolates it, and the device is replaced at the next inspection.
+- Both breakers have a 10 kA breaking capacity.
+- The cables are kept short. He ran one continuous cable for live and one for neutral through the devices, so the cable acts like a busbar.
 
 <WiringDrawing name="spd-ac" kind="ac" caption="An SPD on an AC board. Live and neutral loop from the main breaker along the rail. The surge protector taps both, and its bottom terminal goes to earth. Drawing from Project Anor, with example ratings." />
 
-Tighten the terminals properly. SPD data sheets give a minimum torque of around 3 Nm, because a solid surge can knock a loose terminal free.
+Get help from someone experienced when installing an SPD. His warning is that a badly installed one is money wasted.
 
 ## On the solar side
 
@@ -91,10 +105,34 @@ bigbrovar's own arrangement:
 
 - Each string of panels comes down to the inverter board on its own cable, through its own single pole DC breaker. The strings are joined after the breakers.
 - Size each breaker at about 1.25 times the panel's short circuit current (Isc, on the panel label), and pick the nearest standard size. His strings are three panels in series, about 150 V and 14.6 A, on 16 A, 500 V DC breakers.
-- One DC SPD sits on the combined output of all the strings.
+- One DC SPD sits on the combined output of all the strings, at the point where the solar cable enters.
 
 <WiringDrawing name="spd-dc" kind="dc" caption="An SPD in a solar combiner box. The string enters the bottom of its fuses. From the fuse tops, positive and negative loop to the surge protector and on to the two-pole DC breaker. The surge protector's earth terminal goes to the earth bar and on to the earth rod. Drawing from Project Anor, with example ratings." />
 
 In that drawing each string has its own fuses, SPD and breaker, which is how Project Anor builds a combiner box. bigbrovar's own system uses one SPD after the strings are joined. Both protect the cable run into the house.
 
 The breakers protect the strings from each other and from a fault at the controller. The SPD protects the system and the house from a surge arriving on the solar cable.
+
+## Give a DC surge protector voltage headroom
+
+A surge protector can be destroyed without any surge. bigbrovar diagnosed one that had melted on a member's system:
+
+- The string was nine panels in series, each with an open circuit voltage of 49 V. That is 441 V at standard test conditions.
+- Panel voltage rises as the panels get cooler. On a cool, clear morning, or when the sun comes out just after rain, that string could pass 460 V.
+- The surge protector was rated 500 V.
+
+Running at 440 V or more on a 500 V device left almost no margin. The component inside a surge protector that absorbs surges begins to leak a tiny current when the voltage sits that close to its limit. The leak makes heat, heat lowers its resistance, it leaks more, and it ends in thermal runaway. His advice for that string was a 600 V or 1,000 V DC device.
+
+The same reasoning gives his rule for smaller systems: on a controller with a 150 V input limit, use a DC surge protector rated 200 to 300 V.
+
+## What the standards say about the three types
+
+*This section is from published sources, not from group posts.*
+
+- **The types are defined by how the device is tested.** Schneider Electric's Electrical Installation Guide lists the test wave for each: Type 1 with a 10/350 microsecond current wave, Type 2 with an 8/20 wave, and Type 3 with a combined 1.2/50 voltage and 8/20 current wave. The 10/350 wave lasts far longer, which is why a Type 1 is the one built for lightning current.
+- **Type 1 has its own rating, Iimp.** The guide defines it as the peak of a 10/350 current that the device can discharge.
+- **When a Type 1 is called for.** Schneider's guidance is to use a Type 1 where the building has a lightning rod, or one stands within 50 m, and always to follow it with a Type 2.
+- **Type 3 never works alone.** It has a low discharge capacity and is fitted only as a supplement to a Type 2, near sensitive equipment.
+- **Combined devices exist.** A Type 1+2 device combines protection against direct and indirect lightning in one unit.
+
+Sources: [Electrical Installation Guide, the surge protection device](https://www.electrical-installation.org/enwiki/The_Surge_Protection_Device_(SPD)) (Schneider Electric), [Schneider Electric, types of SPD](https://www.se.com/be/en/faqs/FAQ000268561), [Hager, surge protection](https://www.hager.com/uk/support/regulations-18th-edition/surge-protection).

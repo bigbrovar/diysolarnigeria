@@ -1,19 +1,19 @@
 ---
 title: Sizing panels to a charge controller
-description: Three checks for matching a solar array to a charge controller, and why the battery sets the real limit.
-contributors: [bigbrovar, Sanusi, Gbenro, LifeofDan-EL]
-discussed: May 2023, July 2024, November 2024
+description: Three checks for matching a solar array to a charge controller, how many panels to put in series, and why the battery sets the real limit.
+contributors: [bigbrovar]
+discussed: May 2023, April 2024, July 2024, August 2024, November 2024, March 2025, June 2025
 sidebar:
   order: 1
 ---
 
 import Schematic from '../../../components/Schematic.astro';
 
-*From posts by bigbrovar, Sanusi, Gbenro, LifeofDan-EL. Discussed in the group: May 2023, July 2024, November 2024.*
+*From posts by bigbrovar in the DIY Solar Nigeria group (May 2023 to June 2025), with published sources where marked.*
 
 **How many panels can a charge controller take, and in what arrangement?**
 
-You need three numbers from the controller's spec sheet and three from the panel's label. Sanusi's summary: the controller's maximum PV input voltage and how much PV it can accept decide how many panels you can have and how you arrange them.
+You need three numbers from the controller's spec sheet and three from the panel's label.
 
 ## The three checks
 
@@ -32,6 +32,26 @@ bigbrovar's method:
 | 1,500 W | 24 V | 62.5 A | 150 V / 70 A fits. An 80 A or 100 A model leaves room to upgrade. |
 | 4,000 W | 48 V | 83 A | 150 V / 100 A fits. |
 
+## How many panels in series
+
+The array's voltage has to sit well above the battery's. bigbrovar's explanation for a 48 V system:
+
+- A 48 V lithium battery charges to about 56 to 58 V. To charge it properly the array should deliver at least about 80 V. The gap covers voltage lost in the cable and to heat, and gives the MPPT room to work.
+- Two panels in series give about 80 V. With ten panels that would mean five strings in parallel, which is a lot of current. High current needs thick, expensive cable. The better design moves the power at higher voltage and lower current.
+- The controllers built into most hybrid inverters need a minimum of about 120 V to track properly, and many accept up to 450 V. Check both figures for yours.
+
+So the number in series is set from both ends: enough panels to clear the controller's minimum with room to spare, and few enough that the cold-morning Voc stays under its maximum.
+
+## Mixing different panels in one string
+
+In a series string the current is set by the weakest panel. bigbrovar worked this out for his own case, one 600 W panel in a string with 590 W panels of a different brand:
+
+- The 600 W panel had the higher rated current (about 18 A against about 14 A), so in the string it was held to about 14 A.
+- Running below its own best current, its voltage rose a little, so not all the difference was lost.
+- He estimated the loss at about 35 W from that one panel.
+
+His conclusion was that one odd panel among several costs little. Compare the label figures of both panels before you mix them, because the loss grows with the gap between their currents and with the number of odd panels.
+
 ## The battery sets the real limit
 
 A controller that can accept your array does not mean your battery can accept what the controller delivers. bigbrovar's advice to a member who wanted fifteen 550 W panels on a 48 V tubular bank:
@@ -42,19 +62,22 @@ A controller that can accept your array does not mean your battery can accept wh
 
 So work backwards from the battery. On that system the sensible array was about 3 kW (six 550 W panels), not 8 kW. The alternative was a different system altogether: a lithium battery and an inverter built for a large solar input.
 
-Some controllers let you cap the output current. That protects the battery, but it also caps the total solar power the system can deliver, including to your loads.
+## Why capping the controller is a poor fix
 
-## Strings must match
+Some controllers let you cap the output current. bigbrovar's objection is that the cap applies on cloudy days too. You oversized the array to cope with cloud, and the limit that protects the battery in full sun is still there when the sun is weak.
 
-When you parallel strings, give every string the same number of panels. Gbenro's explanation: paralleled strings are pulled down to the voltage of the shortest string. Three strings of 4, 4 and 3 panels behave like three strings of 3, so you lose most of the output of the extra panels.
+His two better answers:
 
-## Should you oversize the array?
+- **Use loads to absorb the surplus.** Loads take priority over battery charging. A water heater, pump, freezer or air conditioner running at midday uses the excess, so a safe current reaches the battery. The system has to be designed for this, so the loads neither starve the battery nor leave it flooded with current.
+- **Let the battery set the limit.** A system where the battery's BMS or a battery current sensor tells the chargers how much the battery may take limits only the battery current, and leaves the rest of the array available to the house.
 
-You cannot exceed the controller's stated limits. Within them, LifeofDan-EL's view is that extra panel capacity is not wasted. Panels rarely reach their rated output because of shade, cloud, rain, tilt and direction. He runs a 2,200 W array on an inverter with a 1,400 W PV limit and does not see 1,400 W every day.
+## Read the maker's real limits
+
+Published limits are not always clear. bigbrovar wrote to Victron about one inverter with a built-in solar charger and learned that it accepts up to 7,200 W of panels, while its maximum charging power is 5,760 W. The full 7,200 W is only used when the house is drawing power at the same time as the battery charges. If the manual leaves you unsure, ask the maker.
 
 ## Start with an audit
 
-All of this assumes you know how much energy you use. bigbrovar's closing point in these discussions is always the same: start from your loads, work out your daily energy need, then size the battery, then the panels, then the controller.
+All of this assumes you know how much energy you use. bigbrovar's closing point in these discussions is always the same: start from your loads, work out your daily energy need, then size the battery, then the panels, then the controller. See [Sizing a system in four steps](/wiki/plan-your-system/sizing-your-system/).
 
 ## What a controller maker's manual adds
 

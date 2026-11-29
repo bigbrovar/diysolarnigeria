@@ -140,43 +140,43 @@ export const diagrams = {
 
   'earthing': {
     w: 760, h: 380,
-    caption: 'Outdoor equipment goes straight to the earth rod. Indoor equipment shares one main earth busbar, which has a single heavy cable to the rod.',
+    caption: 'One earth system. Indoor equipment lands on one main earth busbar with a single heavy cable to the rods, and the panel frames are earthed to the same rods.',
     legend: ['earth'],
     blocks: [
       { at: [20, 20, 220, 64], k: 'solar', icon: 'pv', t: 'Panels and rack', s: ['Outdoors'] },
       { at: [290, 20, 200, 64], k: 'grid', icon: 'inv', t: 'Inverter', s: ['Indoors'] },
       { at: [530, 20, 210, 64], k: 'grid', icon: 'bolt', t: 'SPDs, controller', s: ['Indoors'] },
-      { at: [290, 160, 450, 60], k: 'earth', icon: 'board', t: 'Main earth busbar', s: ['One bar. Crimped lugs, bolted down tight'] },
+      { at: [290, 160, 450, 60], k: 'earth', icon: 'board', t: 'Main earth busbar', s: ['One bar, one cable out to the rods'] },
       { at: [20, 296, 720, 64], k: 'earth', icon: 'earth', t: 'Earth rods', s: ['All rods on the property bonded together'] },
     ],
     wires: [
-      { d: 'M130 84 V296', k: 'earth', label: 'Direct, 6 mm² or more', at: [140, 196] },
+      { d: 'M130 84 V296', k: 'earth', label: 'Panel frame earth', at: [140, 196] },
       { d: 'M390 84 V160', k: 'earth' },
       { d: 'M635 84 V160', k: 'earth' },
-      { d: 'M515 220 V296', k: 'earth', label: '16 mm²', at: [525, 262] },
+      { d: 'M515 220 V296', k: 'earth', label: 'Single heavy cable', at: [525, 262] },
     ],
   },
 
   'earth-rods': {
     w: 760, h: 330,
-    caption: 'Several earth rods bonded into one earth system. The panels go straight to one rod, and the house earth comes from a different rod.',
+    caption: 'Three earth rods bonded into one earth system, as on bigbrovar\'s own installation. Everything connects to that one system.',
     legend: ['earth'],
     blocks: [
-      { at: [20, 20, 220, 64], k: 'solar', icon: 'pv', t: 'Panels and rack', s: ['6 mm² or more'] },
+      { at: [20, 20, 220, 64], k: 'solar', icon: 'pv', t: 'Panels and rack', s: ['Frames earthed'] },
       { at: [520, 20, 220, 64], k: 'grid', icon: 'board', t: 'Earth busbar', s: ['Indoors'] },
       { at: [20, 196, 200, 84], k: 'earth', icon: 'earth', t: 'Rod A', s: ['Driven into', 'undisturbed soil'] },
-      { at: [280, 196, 200, 84], k: 'earth', icon: 'earth', t: 'Rod B', s: ['Inspection cover', 'on every rod'] },
+      { at: [280, 196, 200, 84], k: 'earth', icon: 'earth', t: 'Rod B', s: ['Bonded to', 'the main rod'] },
       { at: [540, 196, 200, 84], k: 'earth', icon: 'earth', t: 'Rod C', s: ['Ground kept', 'moist all year'] },
     ],
     wires: [
-      { d: 'M120 84 V196', k: 'earth', label: 'Direct', at: [130, 144] },
-      { d: 'M630 84 V196', k: 'earth', label: '10 to 16 mm²', at: [640, 144] },
+      { d: 'M120 84 V196', k: 'earth', label: 'Frame earth', at: [130, 144] },
+      { d: 'M630 84 V196', k: 'earth', label: 'Main earth cable', at: [640, 144] },
       { d: 'M220 238 H280', k: 'earth' },
       { d: 'M480 238 H540', k: 'earth' },
     ],
     notes: [
-      { at: [380, 180], anchor: 'middle', text: 'Bonded together, 16 mm² or more' },
-      { at: [380, 312], anchor: 'middle', k: 'b', text: 'Rods spaced 2 to 3 rod lengths apart' },
+      { at: [380, 180], anchor: 'middle', text: 'Bonded with 25 mm² bare copper' },
+      { at: [380, 312], anchor: 'middle', k: 'b', text: 'His rods: 10 feet apart. Guidance: 2 to 3 times the driven depth' },
     ],
   },
 

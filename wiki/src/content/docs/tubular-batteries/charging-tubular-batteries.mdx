@@ -1,19 +1,19 @@
 ---
 title: Charging tubular batteries
 description: The three charge stages, the voltages to set, and how much current a tubular battery can safely take.
-contributors: [bigbrovar, Niyi Solar]
-discussed: March 2023, May 2023, June 2024, August 2024, September 2024, November 2024, April 2026
+contributors: [bigbrovar]
+discussed: March 2023, May 2023, June 2024, August 2024, September 2024, November 2024
 sidebar:
   order: 1
 ---
 
 import ChargeStages from '../../../components/ChargeStages.astro';
 
-*From posts by bigbrovar, Niyi Solar. Discussed in the group: March 2023, May 2023, June 2024, August 2024, September 2024, November 2024, April 2026.*
+*From posts by bigbrovar in the DIY Solar Nigeria group (March 2023 to November 2024) and on Nairaland (2018 to 2019), with published sources where marked.*
 
 **What settings should a charge controller or inverter use for tubular batteries?**
 
-Niyi Solar's warning sets the stakes: tubular batteries are more likely to die from undercharging and sulfation than from the loads you run. A bank sold with a five year promise more often lasts three to four, especially when the installer did not set a proper charge profile for flooded batteries.
+Lead acid batteries are damaged by sitting partly charged. The aim of these settings is to bring the battery back to a true full charge every day, without pushing in more current than it can take.
 
 ## The settings
 
@@ -23,7 +23,7 @@ Niyi Solar's warning sets the stakes: tubular batteries are more likely to die f
 | Float | 13.5 V | 27.0 V | 54.0 V |
 | Absorption time | At least 2 hours | | |
 | Equalisation, about once a month | 15.5 V | 31.0 V | 62.0 V |
-| Maximum charge current | 10% to 15% of capacity | | |
+| Maximum charge current | 10% to 13% of capacity | | |
 
 The 12 V figures are bigbrovar's. The 24 V and 48 V columns are the same figures multiplied up.
 
@@ -47,21 +47,29 @@ His reading is that the Indian makers chose a voltage that suits a hot climate w
 
 ## How much current
 
-Tubular batteries charge slowly. Current beyond what the battery can absorb turns into heat, and heat shortens its life. Members give slightly different limits:
+Tubular batteries charge slowly. Current beyond what the battery can absorb turns into heat, and heat shortens its life. bigbrovar has given two figures:
 
-| Member | Limit | For a 200 Ah battery |
+| When | Limit | For a 200 Ah battery |
 |---|---|---|
-| bigbrovar (2024, June) | 10% of capacity | 20 A |
-| bigbrovar (2023 and late 2024) | 13% of C20 capacity, as a maximum | 26 A |
-| Niyi Solar | 12 A to 15 A per 100 Ah | 24 A to 30 A |
+| June 2024 | 10% of capacity | 20 A |
+| 2023 and late 2024 | 13% of C20 capacity, as a maximum | 26 A |
 
-For an old or second-hand bank, stay at the low end or below it.
+Treat 10% as the working figure and 13% as the ceiling. For an old or second-hand bank, stay at the low end or below it.
 
 Because the charger does not limit current during bulk, the limit has to come from the design:
 
 - **Match the array to the battery.** See [Sizing panels to a charge controller](/wiki/panels/sizing-panels-to-a-charge-controller/).
 - **Run heavy loads at midday.** A fridge, freezer or pump running while the sun is strong takes current that would otherwise be forced into the battery.
 - **Cap the controller's output** only as a last resort. On most controllers the cap applies to everything, not only the battery. bigbrovar's example: a 50 A cap on a 24 V system turns a 3 kW array into roughly a 1.4 kW one, so loads above that start draining the battery even in full sun. A controller with a battery current sensor avoids this, because it limits only what goes into the battery.
+
+## Equalisation in practice
+
+Not every charger handles equalisation well. From bigbrovar's Nairaland posts in his flooded battery years:
+
+- His 24 V flooded bank reached close to 32 V during equalisation. The Su-Kam inverter he used first held firm at that voltage every time.
+- Some charge controllers decide for themselves when to equalise, on a timer inside their charge algorithm. If yours does, and you are not at home to watch it, his suggestions were to raise the absorption voltage to force a fuller charge, or to set the equalisation to run more often.
+
+Check what your own inverter does at equalisation voltage before you rely on it. Not every inverter stays on at a voltage that high.
 
 ## Signs of undercharging
 
@@ -71,22 +79,22 @@ A battery that runs down faster than it should is often not getting a full charg
 2. Confirm the battery stays at that voltage for at least 2 hours in each charge cycle.
 3. Watch the system for a few days to see that both actually happen.
 
-Lead acid batteries are damaged by sitting partly charged, so the aim each day is to get back to full as early as possible.
+The aim each day is to get back to full as early as possible.
 
 ## What a battery maker publishes
 
 *This section is from published sources, not from group posts.*
 
-Trojan, a long-established maker of flooded deep-cycle batteries, publishes figures that line up with what members found by experience:
+Trojan, a long-established maker of flooded deep-cycle batteries, publishes figures that line up with what bigbrovar found by experience:
 
 | Point | Trojan's guidance | In this article |
 |---|---|---|
-| Bulk charge current | 10% to 13% of C20 capacity | bigbrovar's 10% and 13% |
-| Current at the end of charge | 1% to 3% of C20 | bigbrovar's 3% end current |
-| Equalising | About every 30 days, or when the acid readings are low or differ between cells after a full charge | bigbrovar's once a month |
+| Bulk charge current | 10% to 13% of C20 capacity | His 10% and 13% |
+| Current at the end of charge | 1% to 3% of C20 | His 3% end current |
+| Equalising | About every 30 days, or when the acid readings are low or differ between cells after a full charge | His once a month |
 | Heat | Lower the charge voltage by 0.005 V per cell for every 1°C above 25°C | The reasoning behind 14.4 V |
 
-A 12 V battery has six cells, so Trojan's heat correction is 0.03 V per degree. In a 35°C battery room that is 0.3 V lower than the 25°C figure. This supports bigbrovar's reading that a single, slightly lower voltage suits a hot country when the charger has no temperature sensor. If your charger has a battery temperature sensor, fit it.
+A 12 V battery has six cells, so Trojan's heat correction is 0.03 V per degree. In a 35°C battery room that is 0.3 V lower than the 25°C figure. This supports his reading that a single, slightly lower voltage suits a hot country when the charger has no temperature sensor. If your charger has a battery temperature sensor, fit it.
 
 Trojan also says to add water only after a full charge, never before, and to equalise flooded batteries only, never sealed AGM or gel types.
 
