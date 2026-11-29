@@ -1,75 +1,246 @@
 ---
 title: Automating your system
-description: Automations that members actually run, from a timer on a freezer to forecast-based grid charging, and the hardware they use to do it.
+description: Five automations you can set up, with the Home Assistant code for each, what Epilykos gives you without any code, and the hardware members use.
 contributors: [bigbrovar, Niyi Solar, Net NL, AshipaEk0, LifeofDan-EL, Sanusi]
 discussed: April 2024, May 2024, September 2024, November 2024, June 2025, September 2025, March 2026
 sidebar:
   order: 3
 ---
 
-*From posts by bigbrovar, Niyi Solar, Net NL, AshipaEk0, LifeofDan-EL and Sanusi in the DIY Solar Nigeria group (April 2024 to March 2026) and by bigbrovar on Nairaland (September 2025).*
+*From posts by bigbrovar, Niyi Solar, Net NL, AshipaEk0, LifeofDan-EL and Sanusi in the DIY Solar Nigeria group (April 2024 to March 2026). The code is written for this wiki, modelled on what those members run.*
 
-**What is worth automating, and what do I need to do it?**
+**What should I automate, and how do I actually set it up?**
 
-Automation does not replace a well sized system. bigbrovar's view is that it is always useful for getting more out of a system, however large the system is. Start with the simple ones.
+## What you need first
 
-## Level 1: timers
+| You want | Use | Code needed |
+|---|---|---|
+| Alerts, a daily summary and a forecast | [Epilykos](/wiki/monitoring/epilykos/) | None |
+| A load on a fixed timetable | The smart plug's own app | None |
+| A load that switches by battery level, load or forecast | [Home Assistant](https://www.home-assistant.io/) | The recipes below |
 
-The simplest automation is a timer, and it is the one with the biggest effect on a small system.
+For anything beyond a timer you need three things in Home Assistant:
 
-bigbrovar's advice for a small battery: put the fridge or freezer on a cheap smart plug, timed to run from about 8 am to 4 pm. It runs from the panels during the day and stays off the battery at night. The same idea suits a pump or a water heater. See [Pumps, fridges, heaters and other heavy loads](/wiki/appliances/pumps-fridges-heaters-and-heavy-loads/).
+1. **Your inverter's readings**, at least battery percentage and load power. How you get them depends on the inverter. See [How to monitor your inverter and battery](/wiki/monitoring/how-to-monitor-your-system/).
+2. **A switch for the load**: a smart plug or relay that Home Assistant can control.
+3. **The automation**, pasted in from below.
 
-Sanusi's water system shows the oldest automation of all. Float switches in the overhead tanks start and stop the borehole pumps by water level, with no electronics involved.
+## What Epilykos does without code
 
-## Level 2: switch loads by battery level
+Start here if you have not automated anything. From its documentation, Epilykos will:
 
-A timer does not know whether the sun is out. The next step is to switch a load according to the battery's state of charge.
+- **Alert you** when a reading crosses a line you set, or when the grid goes off. Alerts go by push notification, Telegram, Discord, ntfy or a webhook.
+- **Send a daily summary** each evening.
+- **Answer on Telegram.** Its bot replies to `/status` and `/today`.
+- **Show tomorrow's solar forecast**, from a free service or from Solcast.
+- **Change inverter settings** from its Controls page on supported equipment. Each change is checked against the allowed range and read back from the device to confirm it.
 
-Niyi Solar's rules for a 3,000 W water heater:
+What its documentation does not describe is a way to set rules such as "switch this plug on when the battery reaches 95%". Epilykos reads from Home Assistant, MQTT and Tuya devices, so the two run side by side: Epilykos for the dashboard and alerts, Home Assistant for the rules.
 
-| Rule | Setting |
+## How to use the recipes
+
+In Home Assistant go to **Settings**, then **Automations and scenes**, then **Create automation**. Open the menu at the top right, choose **Edit in YAML**, and paste the recipe in place of what is there.
+
+Then change the names to match your own devices. In these recipes:
+
+| Name in the recipe | Stands for |
 |---|---|
-| Switch on | Battery at 95% |
-| Switch off | Battery down to 92% |
-| Only if the house load is below | 6,500 W |
-| Switch off if the house load reaches | 7,000 W |
-| Once on, run for at least | 45 minutes |
+| `sensor.battery_soc` | Your battery percentage |
+| `sensor.load_power` | The house load in watts |
+| `switch.freezer_plug`, `switch.water_heater` | The smart plug or relay on that load |
+| `switch.grid_charging` | Whatever turns your inverter's grid charging on and off |
 
-Three ideas in those rules carry over to any load:
+The recipes use the wording of Home Assistant 2024.10 and later.
 
-- **A gap between on and off.** Without one, the load switches on and off every few seconds as the reading hovers around a single figure.
-- **A check on total load,** so the automation never overloads the inverter.
-- **A minimum run time,** so passing clouds do not cause constant switching.
+## Recipe 1: run a freezer only in solar hours
 
-## Level 3: manage the battery
+bigbrovar's advice for a small battery is a freezer or fridge that runs from about 8 am to 4 pm. Most smart plug apps can do this by themselves. In Home Assistant:
 
-bigbrovar's own system slows its charging as the battery fills. An automation reduces the charge current from 160 A down to 30 A at 98%, on a 560 Ah bank. The slow finish gives the balancer time to work, and no cell jumps to the limit. See [Top balancing lithium cells](/wiki/lithium-batteries/top-balancing/).
+```yaml
+alias: Freezer on solar hours
+description: On at 8 am, off at 4 pm
+mode: single
+triggers:
+  - trigger: time
+    at: "08:00:00"
+    id: "on"
+  - trigger: time
+    at: "16:00:00"
+    id: "off"
+actions:
+  - action: "switch.turn_{{ trigger.id }}"
+    target:
+      entity_id: switch.freezer_plug
+```
 
-This needs a system where the battery, the inverter and the charge controllers all report to one controller.
+## Recipe 2: run a water heater on surplus solar
 
-## Level 4: use the weather forecast
+This is Niyi Solar's rule set. The heater comes on when the battery is nearly full, goes off when the battery falls, never runs when the house is heavily loaded, and runs for at least 45 minutes once started.
 
-On bigbrovar's current system, an automation reads a solar forecast, predicts the next day's yield, and decides whether to allow charging from the grid and how much. The grid is used only when a poor day is coming. See [Getting through the rainy season](/wiki/plan-your-system/getting-through-the-rainy-season/).
+```yaml
+alias: Water heater on surplus solar
+description: Heat water only when the battery is nearly full
+mode: single
+triggers:
+  - trigger: time_pattern
+    minutes: "/5"
+    id: check
+  - trigger: numeric_state
+    entity_id: sensor.load_power
+    above: 7000
+    id: overload
+actions:
+  - choose:
+      # The house load is too high: switch off at once
+      - conditions:
+          - condition: trigger
+            id: overload
+        sequence:
+          - action: switch.turn_off
+            target:
+              entity_id: switch.water_heater
+      # Battery nearly full and the load is modest: switch on
+      - conditions:
+          - condition: numeric_state
+            entity_id: sensor.battery_soc
+            above: 95
+          - condition: numeric_state
+            entity_id: sensor.load_power
+            below: 6500
+          - condition: state
+            entity_id: switch.water_heater
+            state: "off"
+        sequence:
+          - action: switch.turn_on
+            target:
+              entity_id: switch.water_heater
+      # Battery has fallen and the heater has had its 45 minutes: switch off
+      - conditions:
+          - condition: numeric_state
+            entity_id: sensor.battery_soc
+            below: 92
+          - condition: state
+            entity_id: switch.water_heater
+            state: "on"
+            for: "00:45:00"
+        sequence:
+          - action: switch.turn_off
+            target:
+              entity_id: switch.water_heater
+```
 
-## Keep records
+Change the figures to suit your system. Three ideas in it are worth keeping whatever you change:
 
-Automation is also for counting things you could not count by hand:
+- **A gap between on and off** (95% and 92%), so the heater does not switch every few seconds.
+- **A check on total load**, so the automation never overloads the inverter.
+- **A minimum run time**, so passing clouds do not cause constant switching.
 
-- **Hours of grid supply.** AshipaEk0 tracks how long the grid was on each day, week, month and year, and how much energy he took from it.
-- **Daily peaks.** LifeofDan-EL records each day's highest solar output and highest load, with the time each happened.
+## Recipe 3: shed loads when the battery is low
 
-Figures like these tell you whether the system is sized right, and they are the evidence when you decide on an upgrade.
+The same idea in reverse. When the battery falls to a level you choose, switch off what you can live without, and bring it back once the battery recovers.
 
-## What bigbrovar asks of the setup
+```yaml
+alias: Shed loads on low battery
+description: Protect the battery overnight
+mode: single
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.battery_soc
+    below: 30
+    id: shed
+  - trigger: numeric_state
+    entity_id: sensor.battery_soc
+    above: 50
+    id: restore
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: shed
+        sequence:
+          - action: switch.turn_off
+            target:
+              entity_id:
+                - switch.freezer_plug
+                - switch.water_heater
+      - conditions:
+          - condition: trigger
+            id: restore
+        sequence:
+          - action: switch.turn_on
+            target:
+              entity_id: switch.freezer_plug
+```
 
-His requirements for the computer that runs it all:
+Only the freezer is restored. The water heater is left to Recipe 2.
 
-- It just works, and keeps working without attention.
-- It stores data when the internet is down and uploads when the connection returns.
-- It ties the solar data into the rest of the house.
-- It allows remote control, not only viewing.
+## Recipe 4: charge from the grid before a poor day
 
-For the software and hardware that collect the data, see [How to monitor your inverter and battery](/wiki/monitoring/how-to-monitor-your-system/).
+bigbrovar's own system reads a solar forecast, predicts the next day's yield and decides whether to allow charging from the grid. A simple version of that:
+
+1. Add a forecast to Home Assistant. The built-in [Forecast.Solar](https://www.home-assistant.io/integrations/forecast_solar/) integration is free. You give it your location and your array's size, tilt and direction, and it provides a sensor for tomorrow's expected production in kWh.
+2. Decide how many kWh counts as a poor day for you. It is roughly what your house uses in a day.
+3. Paste this in, with your own figure in place of 8.
+
+```yaml
+alias: Charge from grid before a poor day
+description: Allow grid charging overnight when tomorrow looks poor
+mode: single
+triggers:
+  - trigger: time
+    at: "21:00:00"
+    id: evening
+  - trigger: time
+    at: "06:00:00"
+    id: morning
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: evening
+          - condition: numeric_state
+            entity_id: sensor.energy_production_tomorrow
+            below: 8
+        sequence:
+          - action: switch.turn_on
+            target:
+              entity_id: switch.grid_charging
+      - conditions:
+          - condition: trigger
+            id: morning
+        sequence:
+          - action: switch.turn_off
+            target:
+              entity_id: switch.grid_charging
+```
+
+How you switch grid charging depends on your inverter. On some it is a setting the monitoring integration exposes. On others the simplest way is a contactor on the inverter's grid input, operated by a smart relay.
+
+## Recipe 5: count the hours of grid supply
+
+AshipaEk0 tracks how long the grid was on each day. This one is a sensor, not an automation. It goes in your `configuration.yaml` file, and needs something that tells Home Assistant whether the grid is present.
+
+```yaml
+sensor:
+  - platform: history_stats
+    name: Grid on today
+    entity_id: binary_sensor.grid_present
+    state: "on"
+    type: time
+    start: "{{ today_at('00:00') }}"
+    end: "{{ now() }}"
+```
+
+The result is the number of hours of supply so far today. Home Assistant's [history statistics](https://www.home-assistant.io/integrations/history_stats/) page shows how to get weekly and monthly figures the same way.
+
+LifeofDan-EL keeps a similar record of each day's highest solar output and highest load, with the time each happened. Figures like these tell you whether the system is sized right.
+
+## Beyond these
+
+- **Slow the charge as the battery fills.** bigbrovar's system reduces the charge current from 160 A down to 30 A at 98%, on a 560 Ah bank, so the balancer has time to work. That needs a system where the battery, inverter and charge controllers all report to one controller. He runs his automations in Node-RED on a Victron system. See [Top balancing lithium cells](/wiki/lithium-batteries/top-balancing/).
+- **No electronics at all.** Sanusi's borehole pumps are started and stopped by float switches in the overhead tanks.
+
+For writing your own, see Home Assistant's [automation documentation](https://www.home-assistant.io/docs/automation/).
 
 ## Hardware notes from members
 
@@ -78,7 +249,7 @@ For the software and hardware that collect the data, see [How to monitor your in
 **Zigbee devices.** Net NL's primer:
 
 - You need a coordinator, which is the device people loosely call a hub. A coordinator on the network cable gives you more freedom over where to place it than a USB one.
-- For software there are two common choices. He prefers Zigbee2MQTT, which he finds has the larger community, and its website lists the devices it supports.
+- For software there are two common choices. He prefers [Zigbee2MQTT](https://www.zigbee2mqtt.io/guide/getting-started/), which he finds has the larger community, and its website lists the devices it supports.
 - Zigbee is a mesh. Mains-powered devices act as routers and extend the network. Battery devices do not, but their batteries last a year or more.
 
 **Controlling an air conditioner.** An infrared blaster lets an automation operate an air conditioner as its remote would. Net NL's experience across five of them:
@@ -87,7 +258,8 @@ For the software and hardware that collect the data, see [How to monitor your in
 - A very cheap Wi-Fi unit he owns works only through its maker's cloud. With no internet, it does nothing.
 - Zigbee blasters exist in mains-powered and battery-powered forms. The battery ones are easier to place.
 
-## Two cautions
+## Three cautions
 
-- **Check the switch's rating against the load.** A small smart plug is not built to switch a water heater or a pump. For heavy loads, use a device rated for the current, or have the smart device operate a contactor that does the switching.
+- **Check the switch's rating against the load.** A small smart plug is not built to switch a water heater or a pump. Use a device rated for the current, or have the smart device operate a contactor that does the switching.
 - **Prefer devices that work without the internet.** An automation that protects your battery should not stop because the connection is down.
+- **Test with the load unplugged.** Watch an automation switch an empty plug for a day before you trust it with a heater.
