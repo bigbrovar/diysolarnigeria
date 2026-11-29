@@ -1,19 +1,19 @@
 ---
 title: Sizing a system in four steps
 description: Audit your loads, then size the inverter, the battery and the panels in that order.
-contributors: [AshipaEk0, bigbrovar, Samil]
-discussed: May 2023, June 2023, May 2024, November 2026
+contributors: [bigbrovar]
+discussed: March 2023, December 2023, March 2024, April 2024, May 2024, June 2024, November 2025
 sidebar:
   order: 1
 ---
 
 import Schematic from '../../../components/Schematic.astro';
 
-*From posts by AshipaEk0, bigbrovar, Samil. Discussed in the group: May 2023, June 2023, May 2024, November 2026.*
+*From posts by bigbrovar in the DIY Solar Nigeria group (March 2023 to November 2025) and on Nairaland (2019 to 2025), with published sources where marked.*
 
 **Where do I start, and how big should each part be?**
 
-Start with what you use, not with what a seller offers. AshipaEk0's comparison: you already know a small Tiger generator will not run a large freezer or an air conditioner, and that a Mikano is too much for a few bulbs. Solar is the same, except most people do not yet have that feel for the sizes. The audit gives you it.
+Start with what you use, not with what a seller offers. bigbrovar's advice to newcomers is that solar and energy conservation go hand in hand. Without conservation, solar becomes extremely expensive. Ask first what you need and what is only nice to have. Solar works best when it powers your needs first and grows towards your wants.
 
 <Schematic name="sizing-steps" />
 
@@ -28,29 +28,43 @@ List every appliance you want to run. For each, write down:
 
 From that list you get two numbers: the **total watts** if everything runs at once, and the **energy per day** in watt-hours (watts × hours, added up).
 
-AshipaEk0's advice is to overestimate a little. Samil's point for people who already own a system: without the audit, nobody can tell whether your system is too small or far too big for you.
+bigbrovar's own audit from his first years on solar, with a 24 V tubular bank:
+
+| Load | Use | Energy |
+|---|---|---|
+| Three 5 W LED bulbs | 8 hours | 120 Wh |
+| 15 W fan | 10 hours | 150 Wh |
+| 40 W laptop | 10 hours | 400 Wh |
+| 30 W TV | 10 hours | 300 Wh |
+| 150 W freezer | 6 hours | 900 Wh |
+| **Total** | | **1,870 Wh, rounded to 2,000 Wh** |
+
+His point is that this audit, not the equipment, is what made a very basic system work for him. He had no remote monitoring at the time. He knew what each appliance took out of the battery, so he knew what the system could carry.
+
+On Nairaland in 2024 he gave the same advice to someone who had been told a fridge needs a 24 V inverter: do an energy audit and design the system around its result.
+
+## Decide how you will use it
+
+The same equipment can be set up for different jobs. bigbrovar lists three:
+
+- **Essential loads only.** Lights, TV and laptops on solar, with the heavy loads left on the grid. This suits homes with good supply.
+- **Like a UPS.** The system covers the hours the grid is off, and the grid helps to charge the battery.
+- **Everything.** The whole house on solar. It works, and it costs the most.
+
+There is a setup for every budget. Decide which one you are building before you size anything.
 
 ## Step 2: the inverter
 
 The inverter is sized from the total watts.
 
-- **Leave headroom.** An inverter run at full capacity all the time will not last.
-- **Allow for surge.** Fridges, freezers, pumps and air conditioners draw far more for a moment when they start.
-
-Two rules of thumb are in use:
-
-| Source | Rule | For a 3,000 W load |
-|---|---|---|
-| AshipaEk0 | Almost double your total load | At least 5,000 W |
-| The calculator | Total load ÷ 0.8, so the inverter runs at 80% or less | 3,750 W |
-
-The first is the safer choice when you have several motor loads. A bigger inverter does not give you more stored energy, and it uses more power just to stay on. Samil: check the standby consumption in the manual.
+- **Leave headroom.** The calculator divides the total load by 0.8, so the inverter runs at 80% of its rating or less. A 3,000 W load gives 3,750 W.
+- **Allow for surge.** A non-inverter air conditioner switches its compressor from nothing to full power in one step. bigbrovar puts the start-up demand at five to eight times its rated power for a few seconds. That inrush is repeated every time the compressor cycles.
+- **Know your inverter type.** High frequency (transformerless) inverters do not handle surges and motor loads as well as low frequency ones. His view is that this does not make them unsafe or poor. You size them with that in mind.
+- **Prefer inverter appliances.** An inverter air conditioner starts gently and ramps up. He counts the cost of a non-inverter air conditioner twice: in electricity, and in the life of the power inverter that has to start it.
 
 ## Step 3: the battery
 
 The battery is sized from the energy you use when the panels are not producing, which is mostly the night.
-
-Samil's picture: the battery is the fuel in the tank. How fast it empties depends on the load you put on it.
 
 How much of the battery you may use depends on the type:
 
@@ -61,24 +75,40 @@ How much of the battery you may use depends on the type:
 
 Example: 2,000 Wh used overnight needs a 2,500 Wh lithium battery, or a 4,000 Wh tubular bank.
 
-AshipaEk0 adds that for lithium this limit is really about voltage. Keep the cells between 3.0 V and 3.5 V and you are within safe limits. A quality pack should deliver its full rated energy inside that range. For tubular batteries the 50% limit is one you must respect every day. See [Getting the most from tubular batteries](/wiki/tubular-batteries/getting-the-most-from-tubular-batteries/).
+You can also shrink the battery by design. bigbrovar's advice to a member using about 8 kWh a day: either buy about 9 kWh of battery, or buy about 5 kWh and move loads into the daytime. He calls these opportunity loads. A fridge or freezer on a cheap smart plug, timed to run from about 8 am to 4 pm, runs straight from the panels and stays off the battery at night.
+
+For the tubular limits in detail, see [Getting the most from tubular batteries](/wiki/tubular-batteries/getting-the-most-from-tubular-batteries/).
 
 ## Step 4: the panels
 
 The panels have to produce a whole day's energy in the few hours of good sun, and refill the battery while the house is also running.
 
-- **Do not count on the sticker.** AshipaEk0 and bigbrovar both plan on panels producing about 70% of their rated power. A 600 W panel is a 420 W panel for planning.
-- **Use conservative sun hours.** bigbrovar plans on 3 to 4 hours a day. The calculator uses the worst month of the year for your state.
+- **Do not count on the sticker.** bigbrovar plans on panels producing about 70% of their rated power. A 600 W panel is a 420 W panel for planning. On Nairaland in 2019 he described the same idea as the 77% rule, which allows for heat, wiring and charge controller losses.
+- **Use conservative sun hours.** He plans on 3 to 4 hours a day. The calculator uses the worst month of the year for your state.
 - **Add the battery's charging loss.** About 15% for tubular. A few percent for lithium.
 
 The sum:
 
 **Panel watts needed = energy per day ÷ (sun hours × 0.7)**
 
-bigbrovar's example: a home using about 2 kWh a day, refilling a tubular bank, needs about 5 kWh generated to be comfortable. A 1.5 kW array × 0.7 is about 1 kW, and 1 kW × 4 sun hours is 4 kWh on a poor day. That is slightly short, which tells you panels are the next upgrade.
+His example: a home using about 2 kWh a day, refilling a tubular bank, needs about 5 kWh generated to be comfortable. A 1.5 kW array × 0.7 is about 1 kW, and 1 kW × 4 sun hours is 4 kWh on a poor day. That is slightly short, which tells you panels are the next upgrade. For the member using 8 kWh a day, his figure was about 3 kW of panels.
 
 Then check the panels against the charge controller and the battery: [Sizing panels to a charge controller](/wiki/panels/sizing-panels-to-a-charge-controller/).
 
-## Check what you are buying
+## How much extra panel is worth buying?
 
-AshipaEk0's reminder for step 2: an inverter should carry the IEC 62109-1 and IEC 62109-2 safety certifications. Look the brand up in the [IECEE certificate database](https://certificates.iecee.org/), and photograph the rating plate before you pay. If the plate looks home-printed, walk away.
+bigbrovar's position, after more than eight years on solar, is that you cannot economically oversize your way through the rainy season.
+
+- Build for the energy you actually need. Treat extra panels as spare capacity for bad weather, not as the design.
+- In north central Nigeria the worst rainy days add up to less than about two weeks a year, and they rarely come back to back.
+- On the very worst days, no amount of extra panel makes a difference. Once those days pass, a panel-heavy system has idle capacity you paid for.
+
+His own answer for the worst days is a limited, automated top-up from the grid, not a bigger array.
+
+## What the sun hour figures are
+
+*This section is from published sources, not from group posts.*
+
+The calculator's sun hours come from NASA POWER, a public data service. It uses the long-term average of sunlight reaching a flat surface at each state capital, and sizes panels for the lowest month of the year. That is August in most states. Planning on the worst month is the same caution as bigbrovar's 3 to 4 hours.
+
+Source: [NASA POWER](https://power.larc.nasa.gov).

@@ -139,7 +139,7 @@ The device-level wiring drawings in `wiki/src/diagrams/anor/` (fuses, surge prot
 
 ### Rules for wiki content
 
-- Articles use only posts by the agreed contributors. Other group members are not quoted or named.
+- Articles use only bigbrovar's own posts, from the Telegram group and from Nairaland, plus published sources. Nobody else is quoted or named.
 - Every article says who it draws on and when the discussions took place.
 - Anything taken from outside the group goes in its own section at the end of the article, marked as such, with a link to the source.
 - The disclaimer at the bottom of every page comes from `wiki/src/components/Footer.astro`. The full text is `wiki/src/content/docs/about/disclaimer.md`.

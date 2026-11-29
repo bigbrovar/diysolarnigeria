@@ -1,60 +1,73 @@
 ---
 title: Moving house loads onto the inverter
-description: How to separate the circuits your inverter will power, why live and neutral must both move, and what goes wrong with shared neutrals.
-contributors: [Niyi Solar, bigbrovar, LifeofDan-EL]
-discussed: June 2023, July 2024
+description: Deciding which loads the inverter should carry, how bigbrovar splits his own, and what published guidance says about wiring the backed-up circuits.
+contributors: [bigbrovar]
+discussed: March 2024, April 2024, May 2024, July 2025, November 2025
 sidebar:
   order: 1
 ---
 
 import Schematic from '../../../components/Schematic.astro';
 
-*From posts by Niyi Solar, bigbrovar, LifeofDan-EL. Discussed in the group: June 2023, July 2024.*
+*From posts by bigbrovar in the DIY Solar Nigeria group (March 2024 to November 2025) and on Nairaland (September 2025), with published sources where marked.*
 
-**Should the inverter's loads be wired separately, or do you leave the wiring alone and just avoid switching on the heavy appliances?**
-
-Separate them. LifeofDan-EL asked the group this in 2023, noting that the homes he had been in tended to separate the loads. Relying on people to remember not to switch on an air conditioner or pump is not protection.
+**Which loads should the inverter power, and how should they be separated from the rest?**
 
 :::danger
 This is mains wiring. Get a qualified electrician to do it. This page is so you know what a correct job looks like and can check the work.
 :::
 
-## The correct way
+## Decide what goes on the inverter
+
+bigbrovar's starting point is needs and wants. Solar works best when it powers what you need and grows towards what you would like.
+
+| Group | Examples | Where it goes |
+|---|---|---|
+| Essential | Lights, fans, TV, laptops, router | On the inverter, day and night |
+| Opportunity loads | Fridge, freezer, pump, water heater | On the inverter, but timed to run in daylight |
+| Heavy | Non-inverter air conditioners, electric cookers | On the grid, or on an inverter sized for them |
+
+His reasoning for each:
+
+- **Essential loads are small.** A well planned set draws little, so a modest battery carries it through the night.
+- **Opportunity loads use sunlight directly.** A fridge or freezer on a cheap smart plug, timed for about 8 am to 4 pm, runs from the panels and stays off the battery. See [Sizing a system in four steps](/wiki/plan-your-system/sizing-your-system/).
+- **Heavy loads decide the size of everything.** A non-inverter air conditioner can demand five to eight times its rated power for a few seconds at every start. That repeated inrush wears out a transformerless inverter. An inverter air conditioner starts gently and is much kinder to the inverter that feeds it.
+
+If your grid supply is good, his suggestion is to design solar for the essentials and leave the heavy loads on the grid.
+
+## How he splits his own house
+
+bigbrovar's current home has five air conditioners, three water heaters, an electric oven, a pump and coolers. One inverter could not carry that alongside the essentials, so the loads are divided between machines, as he described on Nairaland in 2025:
+
+- A 6 kVA inverter with built-in solar chargers runs the essential loads and the sockets.
+- A 10 kVA low frequency inverter runs the heavy appliances: air conditioners, heaters and the cooker. He chose a transformer-based design for that job because it copes with heavy starting loads.
+- A 2.2 kW micro inverter on the AC side takes part of the heavy load off the big inverter, and let him add panels without another charge controller.
+
+Most homes need nothing like this. The principle carries over to any size: give the essentials their own supply, and do not let the heavy loads share it by accident.
+
+## Protect the grid input
+
+Where the grid feeds his inverters, the board is laid out in this order:
+
+**Grid → over and under voltage protector → MCB → Type 2 SPD → MCB → a breaker for each inverter's input**
+
+The first breaker is upstream of the surge protector. The second protects the inverters if the surge protector is spent or fails as a short circuit: the breaker trips, the SPD is isolated, and it can be replaced at the next inspection. The cables on that board are kept short. See [Surge protection](/wiki/wiring-and-protection/surge-protection/).
+
+## Wiring the backed-up circuits
+
+*This section is from published sources, not from group posts.*
 
 <Schematic name="changeover" />
 
-Niyi Solar's method:
+The usual way to give an inverter its own loads is a separate board for the backed-up circuits, fed from the inverter's output. The diagram shows one common arrangement, with a changeover switch so that the board can be fed straight from the mains when the inverter is out of service. Published guidance agrees on these points:
 
-1. At the mains distribution board, identify every circuit you want the inverter to power.
-2. For each of those circuits, identify **both** the live and the neutral wire. Moving the lives and leaving the neutrals behind is the most common mistake, and it is neither safe nor code compliant.
-3. Move those lives and neutrals to a separate distribution point. The proper version is a separate, isolated board with its own RCCB and breakers.
-4. Run two main cables, sized for your maximum load, from that board to the load side of a dedicated changeover switch: one live, one neutral.
-5. Feed one side of the changeover from the inverter's AC output and the other side from the mains supply, live and neutral each to the correct terminal.
+- **Backed-up circuits need RCD protection.** Energy Safe Victoria, an Australian electrical regulator, states that any circuits altered to be backed up by a multiple mode inverter must have RCD protection, of the type the inverter maker specifies. It describes partial backup as moving chosen circuits, such as lighting and the power for a fridge or pump, onto the inverter's stand-alone output, while the other circuits stay as they were.
+- **The RCD goes before the loads.** Victron's Wiring Unlimited says an RCD has to be mounted before the installation is split into groups of circuits.
+- **Neutral and earth must be bonded once, not twice.** The same book lists a double neutral to earth link as a cause of RCDs tripping for no apparent reason.
+- **Inverters handle the neutral differently.** A technical article by GSES, an Australian solar training body, explains that some inverters open the neutral connection when they switch to backup power and others keep it connected. The wiring of the backed-up board has to suit the inverter you have.
 
-With the changeover in one position the selected circuits run from the inverter. In the other they run from mains. That gives you a clean way to bypass the inverter when you need to. In June 2023 a dedicated changeover switch cost under ₦5,000.
+An RCD works by comparing the current in the live with the current in the neutral. For that to work, the neutral of every backed-up circuit has to return through the same RCD as its live. This is why an electrician moves both the live and the neutral of each chosen circuit to the new board, and gives that board its own neutral bar.
 
-## Do not feed the inverter into one phase of the main board
+Follow your inverter's installation manual for how its output neutral is to be connected and earthed. See also [Earthing](/wiki/wiring-and-protection/earthing/).
 
-A shortcut some installers use on a three phase board is to put the inverter loads on one phase and feed the inverter into it. Niyi Solar's objection: mixing different supplies inside one distribution board is not acceptable. If the isolation between phases fails, the two supplies clash and the inverter takes the damage. In his words, there is no jurisdiction where dropping one mains phase and feeding an inverter into it is code compliant.
-
-## Why the inverter needs its own neutral
-
-Sharing one neutral between the mains side and the inverter side has been removed from most recent electrical codes. Niyi Solar on what happens when you do it:
-
-**With hybrid (mostly transformerless) inverters and older centre-tapped transformer inverters**, a shared neutral appears to work. The side effects:
-
-- Your mains board can be live while the inverter is running, even when the grid is off.
-- If live and neutral have been swapped anywhere on the mains side, you get a serious fault the moment the grid returns. This is what is happening when an inverter trips into an error each time mains comes back.
-
-**With an inverter that isolates its transformer internally, such as a Victron**, do not link the neutrals at all:
-
-- In the moments before the inverter accepts the grid, the system has two neutral-to-earth bonds. Fault current can flow, enough to overload the inverter or trip an RCD.
-- Features such as ESS depend on clean isolation between the mains neutral and the inverter neutral.
-
-**In any system**, a shared neutral can cause:
-
-- Voltage feeding back to mains-only loads while the inverter runs.
-- A shock for someone working on a circuit they believed was isolated.
-- Constant nuisance tripping if you have an RCD or ELCB.
-
-That last point explains why the practice survives. An installation with no safety devices seems to work fine with shared neutrals. Fit the safety devices a proper installation needs and the fault shows itself.
+Sources: [Energy Safe Victoria, multiple mode inverters and RCDs](https://energysafe.vic.gov.au/industry-guidance/electrical/electrical-technical-information/eis-008-multiple-mode-inverters-rcd), [Victron Wiring Unlimited, ground, earth and electrical safety](https://www.victronenergy.com/media/pg/The_Wiring_Unlimited_book/en/ground,-earth-and-electrical-safety.html), [GSES, managing the neutral connection](https://www.gses.com.au/using-solar-and-battery-hybrid-inverters-for-emergency-circuits-managing-the-neutral-connection/).

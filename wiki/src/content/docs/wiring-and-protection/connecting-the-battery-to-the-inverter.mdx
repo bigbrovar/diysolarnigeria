@@ -1,48 +1,54 @@
 ---
 title: Connecting the battery to the inverter
-description: Cable sizes, breakers, busbars and the right way to parallel batteries between the battery bank and the inverter.
-contributors: [Niyi Solar, bigbrovar, AshipaEk0]
-discussed: September 2023, January 2024, June 2024, July 2024, August 2024, September 2024, October 2025, November 2026
+description: Cable size, DC breakers, busbars and the right way to parallel batteries between the battery bank and the inverter.
+contributors: [bigbrovar]
+discussed: June 2023, December 2023, July 2024, August 2024, November 2024
 sidebar:
   order: 2
 ---
 
 import Schematic from '../../../components/Schematic.astro';
 
-*From posts by Niyi Solar, bigbrovar, AshipaEk0. Discussed in the group: September 2023, January 2024, June 2024, July 2024, August 2024, September 2024, October 2025, November 2026.*
+*From posts by bigbrovar in the DIY Solar Nigeria group (June 2023 to November 2024), with published sources where marked.*
 
 **What cable, protection and layout should sit between the battery and the inverter?**
 
-This is the highest current connection in the system. bigbrovar's warning: DC is not forgiving like AC. It is high current, it does not alternate, and once an arc starts it is hard to break. If you can spend millions of naira on a battery and inverter, you can spend properly on the cabling.
+This is the highest current connection in the system. bigbrovar's warning: DC is not forgiving like AC. If you can spend millions of naira on a battery and inverter, you can spend properly on the cabling.
+
+## Why DC needs more care than AC
+
+People take DC lightly because low voltage DC does not shock the way mains does. bigbrovar's explanation of why that is a mistake:
+
+- **AC is easy to interrupt.** Its voltage passes through zero many times a second, so a breaker can open the circuit at a moment when there is nothing to break. AC at mains voltage also carries less current for the same power: 5 kW at 230 V is about 22 A.
+- **DC never passes through zero.** It is constant. Open a DC circuit under load and the current tries to keep flowing through the air as an arc.
+- **The same power is far more current.** 5 kW at 48 V is about 100 A.
+
+Breaking a DC circuit needs the contacts pulled much further apart than for AC. That is why an AC breaker must never be used on DC, and why a breaker for a battery is a physically large device.
 
 ## Cable size
 
-| System | Minimum | Recommended | Source |
-|---|---|---|---|
-| 3 kVA, 24 V | 16 mm² as an absolute minimum | 25 to 35 mm² | Niyi Solar |
-| 6 kVA with up to 100 A charging | 35 mm² | 50 mm² on a budget inverter | Niyi Solar |
-| About 5 to 6 kW, 48 V, 2 to 3 m run | | 50 mm² | bigbrovar's own system |
+bigbrovar's own system: a 6 kW inverter on a 48 V battery, with a 2 to 3 m cable run, uses **50 mm²** cable.
 
-How to think about it:
+How he arrived at it:
 
-- **Size for the worst case, not your usual load.** Niyi Solar: the cable has to carry the maximum charge from solar and mains together, and the short circuit current the inverter can present.
-- **Size for voltage drop.** bigbrovar chose 50 mm² for about 1% drop: his 6 kW inverter can accept 9 kW of solar, which is up to about 190 A, over a 2 m run.
-- **Keep it short.** Place the battery close to the inverter so the cable is as short as it can be without straining the terminals.
-- **Use genuine flexible copper cable.**
-
-A real case Niyi Solar reviewed shows what undersizing does: 2.5 mm² cable, rated for about 15 A, between a charge controller and a battery over a long run. The result is voltage drop, an undercharged battery that dies early, and a fire risk as soon as the panels push the cable past its rating.
+- **Size for the worst case, not your usual load.** His inverter can accept 9 kW of solar, which is up to about 190 A on the battery cable.
+- **Size for voltage drop.** 50 mm² keeps the drop to about 1% over that run.
+- **Keep it short.** Place the battery close to the inverter.
+- **Use genuine flexible copper cable and quality lugs.** He names both among the things cost-cutting installers leave out.
 
 ## Breakers
 
-| Position | Device | Rating in the examples given |
-|---|---|---|
-| Each battery to the busbar | DC MCCB | 200 A (bigbrovar's battery box) |
-| Busbar to inverter | DC MCCB | 150 A (bigbrovar), 125 A with 25 mm² cable on a 3 kVA 24 V system (Niyi Solar) |
-| Charge controller to busbar | MCB or MCCB | 125 A for a 100 A controller (bigbrovar) |
+His own layout, with the ratings he used:
 
-- **The breaker protects the cable.** If you are stuck with thin cable, the breaker has to be small enough to trip before the cable burns. Niyi Solar's example: with 6 mm² cable, fit a 20 to 32 A breaker so that it disconnects safely and does not start a fire.
-- **Use a DC MCCB on the battery, not an ordinary breaker.** AshipaEk0: if the battery pack already has one built in, you do not need a second.
-- **Buy from a reputable brand.** bigbrovar names FEEO and ZJBENY.
+| Position | Device | Rating |
+|---|---|---|
+| Each battery to the busbar | DC MCCB | 200 A |
+| Busbar to inverter | DC MCCB | 150 A |
+| Charge controller to busbar | MCB or MCCB | 125 A for a 100 A controller |
+
+- **Use an MCCB on the battery.** An MCCB is bigger, heavier and built of tougher material than an MCB, so it can break a large DC current. He does not trust the small breaker that ships inside many battery boxes: in a fault it is too small to do anything except make matters worse.
+- **Mind the direction.** Many small DC breakers use a permanent magnet to pull the arc away, which makes them polarised. They have a source side and a load side, and they protect current flowing in one direction only. A battery cable carries current both ways, charging and discharging. Most MCCBs are not polarised and protect in both directions.
+- **Buy from a reputable brand.** He names FEEO and ZJBENY.
 
 ## Use a busbar
 
@@ -52,10 +58,11 @@ bigbrovar recommends one common positive busbar and one common negative busbar. 
 
 It gives every device one reference point, and it makes it simple to add a battery or a second charge controller later.
 
-AshipaEk0's points on choosing one:
+**Check the busbar's voltage rating as well as its current rating.** He reviewed a fire in a member's system that started at a busbar sold for 12 V and 24 V use, installed on a higher voltage system. His points:
 
-- Rate it for the combined current. If each pack can deliver 100 A, two packs need a busbar rated for at least 200 A.
-- Thicker copper is better.
+- The rated voltage of a busbar or breaker is the voltage at which it can operate safely. It matters as much as the current rating.
+- The failure did not start on the day it was noticed. The bar would have been running very hot for some time before it caught fire.
+- He nearly bought the same type for his own combiner box, and rejected it after reading the specification.
 
 ## Paralleling batteries: do not daisy chain
 
@@ -64,24 +71,28 @@ In a daisy chain the charger and load connect to battery A, A connects to B, and
 - The battery nearest the load does more of the work, on both charge and discharge.
 - The link from A to B also carries the current for C, so it carries double and heats up.
 
-Connect each battery to the busbar with its own cable, all the same length, each through its own MCCB. Every battery then sees the same path, and a faulty one can be isolated without shutting the system down. In bigbrovar's words, paralleling large DC batteries with no safety device between them is asking for trouble.
+Connect each battery to the busbar with its own cable, all the same length, each through its own MCCB. Every battery then sees the same path, and a faulty one can be isolated without shutting the system down. In his words, paralleling large DC batteries with no safety device between them is asking for trouble.
 
-### Paralleling two lithium packs
+### Paralleling lithium packs
 
-AshipaEk0's checklist:
+What he has observed and advises:
 
-1. Use the same type of battery with the same BMS.
-2. Only do it with packs whose BMS settings you can read and change. If you cannot verify the settings on both, do not go ahead.
-3. Set exactly the same parameters on both.
-4. Make sure each pack has a disconnect breaker between it and the busbar.
-5. Join them at the same state of charge: both empty or both full.
-6. Watch them for a few days. They should charge and discharge at similar, not identical, rates.
+- **Packs share current on their own.** In parallel, each pack takes charge and gives discharge roughly in proportion to its capacity and its internal resistance. On his own two banks, fed by two independent charge controllers, one bank takes more current than the other. When one bank reaches the charge voltage, the current moves to the other.
+- **Match the settings.** Configure both BMSs with the same charge parameters.
+- **Match the cables.** Use the correct, equal cable lengths from each pack to the busbar.
+- **Top balance both packs before joining them.** See [Top balancing lithium cells](/wiki/lithium-batteries/top-balancing/).
+- **Keep the sizes close.** Packs of different capacity can be paralleled. His own recommendation is to keep the difference within about 30%.
 
-Expect to lose communication between the battery and the inverter when you do this.
+### Battery communication
 
-## Terminals
+Where the BMS talks to the inverter, bigbrovar's summary of what passes between them:
 
-Niyi Solar: a ferrule is not a crimp terminal. A ferrule only gives a stranded wire a consistent contact surface. Battery and other high current connections need properly crimped lugs. A poor joint may seem fine at low current, then heat up as soon as real current flows.
+- The battery reports its state of charge, voltage, current, temperature and alarms.
+- It can also direct the charge: the voltage to charge to, and how long to hold it.
+- The link is CAN or RS485, depending on what the inverter supports.
+- With several packs, the inverter connects to one master pack and the others chain from it. The inverter then sees the total capacity.
+
+He runs a DIY battery with a JK BMS on a Victron system this way, using the Pylontech CAN protocol, which both sides support.
 
 :::danger
 A battery bank can deliver a very large current into a short circuit. Have the DC side installed or checked by someone qualified, and check every figure here against your inverter's and battery's own manuals.
@@ -91,7 +102,7 @@ A battery bank can deliver a very large current into a short circuit. Have the D
 
 *This section is from published sources, not from group posts.*
 
-Victron Energy's free book, Wiring Unlimited, gives the same advice as the members above and explains the reason: a cable is a resistor, and the longer the cable, the higher its resistance. In a badly wired parallel bank the battery nearest the load carries most of the current and fails early.
+Victron Energy's free book, Wiring Unlimited, gives the same advice and explains the reason: a cable is a resistor, and the longer the cable, the higher its resistance. In a badly wired parallel bank the battery nearest the load carries most of the current and fails early.
 
 Its rule is that the total path of the current in and out of each battery must be equal. It lists these correct ways to wire a parallel bank:
 

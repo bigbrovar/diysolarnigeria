@@ -1,82 +1,93 @@
 ---
 title: How to monitor your inverter and battery
-description: What to check before you start, the hardware that connects to an inverter, and the free software that reads it.
-contributors: [AshipaEk0, bigbrovar]
-discussed: March 2024, May 2024, October 2024, January 2026
+description: How bigbrovar has monitored each of his systems, from a manual log to an automated Victron setup, and what he would do at each budget.
+contributors: [bigbrovar]
+discussed: May 2024, August 2024, September 2024, March 2025
 sidebar:
   order: 1
 ---
 
 import Schematic from '../../../components/Schematic.astro';
 
-*From posts by AshipaEk0, bigbrovar. Discussed in the group: March 2024, May 2024, October 2024, January 2026.*
+*From posts by bigbrovar in the DIY Solar Nigeria group (May 2024 to March 2025) and on Nairaland (January and September 2025), with published sources where marked.*
 
 **How do I see what my inverter and battery are doing, on my phone or computer?**
 
-Monitoring needs two things: hardware that connects to the inverter or battery, and software that reads and displays the data. AshipaEk0's observation is that the software side is flexible and has many options, while the hardware side depends on what your inverter gives you.
-
 <Schematic name="monitoring" />
-
-## Before you spend anything
-
-AshipaEk0's checklist. Answer these first, and you will know whether the project is realistic.
-
-**1. Can your equipment be monitored at all?**
-
-- Has anyone else done it with your model? Search, and ask the maker's support.
-- Does it have communication ports marked RS485 or RS232?
-- Does the manual give the pin-out for those ports?
-- Can you get the right cable without much trouble?
-
-**2. What will receive the data?**
-
-- A computer, laptop, mini PC or Raspberry Pi, or a dongle from the manufacturer?
-- Does it need the internet to work? What happens when the internet is down?
-- Will the connection reach? If it relies on Wi-Fi, test the signal where the inverter is.
-
-**3. What software will you use?**
-
-- What free options support your equipment?
-- Do you have the skill for it, or are you willing to learn?
-- Can you test the port and cable cheaply before committing?
-
-## Hardware options
-
-| Option | What it is | Trade-off |
-|---|---|---|
-| Manufacturer's Wi-Fi dongle | A stick that plugs into the inverter and sends data to the maker's app | Easy. Often updates only every 5 minutes, and your data goes to someone else's servers. |
-| Direct cable | A cable from the inverter's port to an RS485 or RS232 adapter, then to a computer or Raspberry Pi | Faster data that stays in your house. Needs the right cable and some setup. |
-| Commercial kit | A paid hardware and software bundle | Least effort. Costs money. |
-
-For the direct cable route, AshipaEk0 recommends the Waveshare RS232/RS485 to Wi-Fi and Ethernet adapter for its compatibility and flexibility. A plain RS485 or RS232 to USB adapter also works.
-
-It varies by inverter. Some need only an ordinary USB printer cable to a computer. Some have Bluetooth or Wi-Fi built in. Most need an adapter.
-
-### Voltronic and Axpert type inverters
-
-AshipaEk0's notes for this very common family:
-
-- If the inverter has a USB type B port, use that to connect to a computer. A crimped network cable only works for the battery (BMS) connection.
-- With no USB port, you need an RS232 or RS485 to USB adapter.
-- To confirm the connection works, install the official WatchPower software on Windows. It works with nearly all Voltronic boards.
-- For a permanent setup, use a Raspberry Pi or a PC running Linux. Windows and virtual machines add complications.
-
-## Software
-
-**The group's recommended starting point is [Epilykos](/wiki/monitoring/epilykos/)**, a free dashboard built by group member AshipaEk0.
-
-Other free options he has listed:
-
-| Software | Good for |
-|---|---|
-| Home Assistant, with the maker's integration | Growatt, SolaX, SMA, SolarEdge and others that have an official integration. Also the route if you want home automation. |
-| Home Assistant with a community integration | Voltronic and Axpert types, and Deye or Sunsynk types |
-| Home Assistant with a Bluetooth BMS integration | Reading a lithium battery's BMS directly |
-| [Solaranzeige](https://www.solaranzeige.de/) | A ready-made Raspberry Pi image supporting many inverters. The site is in German. |
-| Victron Venus OS on a Raspberry Pi | Victron equipment |
-| EmonCMS | Energy logging and graphs |
-| WatchPower or SolarPower | The maker's own Windows software for Voltronic types. Good for testing. |
 
 ## Fix the system before you monitor it
 
-bigbrovar's advice to a member with a struggling system: monitoring is a good thing to have, but it does not fix a system whose battery, panels and loads are out of balance. Do the energy audit and balance the system first. If your equipment has no communication port, the time and money that monitoring would take is better spent on an extra panel.
+bigbrovar's first advice, to a member with a struggling system: monitoring is a good thing to have, but it does not fix a system whose battery, panels and loads are out of balance. Do the energy audit and balance the system first. See [Sizing a system in four steps](/wiki/plan-your-system/sizing-your-system/).
+
+When he started, his own system was very basic and had no remote monitoring at all. What he had was a good audit. He knew what each appliance took from the battery, and that was enough to run it well.
+
+## Something works at every budget
+
+His philosophy is to get the best out of whatever you can afford. He has monitored each generation of his own system differently:
+
+| His system | How he monitored it |
+|---|---|
+| A basic Indian inverter with a separate charge controller | Exported the controller's generation figures by hand and uploaded them to PVOutput |
+| An Axpert type inverter | A Raspberry Pi logging energy use automatically |
+| Victron inverters | Venus OS on a Raspberry Pi, Victron's VRM portal, Node-RED automations and a Grafana dashboard |
+
+His point is that none of these needed the next one to be useful. Each did what he needed at the time, and he got on with other things.
+
+## What he asks of a monitoring setup
+
+When he planned a dedicated monitoring computer, a Raspberry Pi 5, these were the requirements:
+
+- **It just works**, and keeps working without attention.
+- **It stores data when the internet is down** and uploads when the connection returns.
+- **It ties into home automation**, so the same data can switch loads.
+- **It allows remote control**, not only viewing.
+
+## Tools he has used
+
+| Tool | His view |
+|---|---|
+| [PVOutput](https://pvoutput.org/) | A free site for logging solar generation. Enough for a first system, even with figures entered by hand. |
+| [EmonCMS](https://emoncms.org/) | Built for one thing, capturing energy data, and in his view nothing comes close for depth and flexibility. |
+| Victron VRM | He has used it since 2017. Very good for remote control and updates, easier to set up, and enough for most users. Less flexible than EmonCMS for working with the raw data. |
+| Venus OS on a Raspberry Pi | Gives him the functions of Victron's own monitoring unit without buying it. |
+| Node-RED | Automation. His flows use a solar forecast to predict the next day's yield, then decide whether to allow grid charging and how much. |
+| Grafana | Dashboards. He publishes a public dashboard of his system. |
+| Home Assistant | For bringing the solar data together with the rest of the house. |
+
+## The Victron route in more detail
+
+bigbrovar's reasons for rating Victron highly for people who build their own:
+
+- Victron publishes the pin-outs for its cables, so you can make your own VE.Direct and VE.Can leads.
+- Its Venus OS is partly open source, and Victron supports running it on a Raspberry Pi.
+- It works well with Node-RED and Home Assistant.
+
+His controller is a Raspberry Pi Compute Module running Venus OS and Node-RED.
+
+**Why this matters beyond the graphs.** Because the battery's BMS reports to the system, its voltage reading is shared with every device: both inverters and both solar chargers. They all use that one figure as the reference for charging and balancing. That shared reference is part of what lets him run tight charge settings. See [Top balancing lithium cells](/wiki/lithium-batteries/top-balancing/).
+
+## Battery monitoring
+
+A battery monitor, or a BMS that reports to the inverter, is the most useful single piece of monitoring.
+
+- **What a BMS can report:** state of charge, voltage, current, temperature and alarms, over CAN or RS485.
+- **Check its voltage reading.** A BMS is not a precision instrument. Calibrate it against an accurate meter. See [What voltage to charge LiFePO4 cells to](/wiki/lithium-batteries/charge-voltage/).
+- **On lead acid,** a battery monitor is how he learned what his tubular bank was really doing under load. See [Getting the most from tubular batteries](/wiki/tubular-batteries/getting-the-most-from-tubular-batteries/).
+
+## A dashboard to start with
+
+For a ready-made dashboard that runs on your own hardware, see [Epilykos](/wiki/monitoring/epilykos/).
+
+## Venus OS and Node-RED
+
+*This section is from published sources, not from group posts.*
+
+Victron's documentation confirms the route described above and sets out its limits:
+
+- **Venus OS Large** is an extended version of the software that runs on Victron's GX monitoring devices. It adds Node-RED and a second tool called Signal K.
+- **Node-RED** lets you connect devices and services and build automations without writing conventional code. It has a dashboard that can be viewed in a browser, locally or remotely through Victron's VRM servers.
+- **It runs on certain Raspberry Pi models** as well as on Victron's own devices. Victron publishes separate installation instructions for the Raspberry Pi.
+- **It is demanding.** Victron warns that Node-RED and Signal K are heavy for the processor and memory of most GX devices. An overloaded device slows down and eventually restarts.
+- **Support is limited.** Victron maintains the integration, but does not provide support for systems that use these features to build advanced solutions. Questions go to its community forum.
+
+Sources: [Victron, Venus OS Large: Signal K and Node-RED](https://www.victronenergy.com/live/venus-os:large), [Venus OS on Raspberry Pi, installation](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image).

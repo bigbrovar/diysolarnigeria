@@ -1,13 +1,13 @@
 ---
 title: Panel orientation and tilt
 description: Which way solar panels should face in Nigeria, how flat they should lie, and what you lose when the roof faces the wrong way.
-contributors: [bigbrovar, Samil]
-discussed: August 2023
+contributors: [bigbrovar]
+discussed: April 2023, August 2023, July 2024, September 2024
 sidebar:
   order: 2
 ---
 
-*From posts by bigbrovar, Samil. Discussed in the group: August 2023.*
+*From posts by bigbrovar in the DIY Solar Nigeria group (April 2023 to September 2024), with published sources where marked.*
 
 **Which way should panels face in Nigeria, and at what angle?**
 
@@ -20,26 +20,36 @@ bigbrovar's guidance:
 - A flat panel faces no direction at all, and it produces about what a south-facing panel at 5° would.
 - If you cannot face due south, use the direction closest to south.
 
-## Check before the installer mounts anything
+## When direction starts to matter
 
-Samil's advice is to settle this before installation, not after:
+His rule of thumb:
 
-1. Find out which way your house and roof faces. A compass app is enough.
-2. Work out the tilt your location needs.
-3. Compare that with the slope of your roof, and adjust the mounting to make up the difference.
+- **From 0° to about 5° of tilt,** direction hardly matters. The panels perform whichever way they face.
+- **Past about 10° of tilt,** direction starts to make a real difference, and south is better.
+- **If you cannot have south,** an east and west pair is the next best thing.
 
-A poor installation leaves solar output on the table for the life of the system. If an installer tells you raised or adjusted mounting "won't be firm", get a second opinion.
+A poor tilt costs more than a poor direction. A south-facing array at the wrong tilt will still generate badly.
 
 ## When the roof does not face south
 
-bigbrovar's own roof has no south face. It faces south-east (124° azimuth) and north-west (305° azimuth). His simulated results:
+bigbrovar's own roof has no south face. One array faces south-east and the other north-west, both at a tilt of a little over 20°. His simulated results:
 
 | Array | Direction | Output compared with an ideal south-facing install |
 |---|---|---|
 | 5.4 kW main array | South-east | About 4% less |
 | 2.2 kW second array | North-west | About 15% less |
 
-He keeps both on purpose. In rainy season the morning can be cloudy while the late afternoon is sunny, so the west-facing array covers for the east-facing one. The main array meets his daily need and the second is spare capacity for cloudy periods.
+He keeps both on purpose:
+
+- At that tilt, the two arrays do better in the morning and the evening than a south-facing array of the same tilt would, and about match it at noon.
+- In rainy season the morning can be cloudy while the late afternoon is sunny, so the west-facing array covers for the east-facing one.
+- The main array meets his daily need and the second is spare capacity for cloudy periods.
+
+Simulation is not the whole story. In 2024, after he had enlarged the north-west array to 5.2 kW, he watched it hold more than its rated power for close to ten minutes in the early afternoon. That is the array the simulation rates lower. The south-east array touches its rating at its best hour in the morning and does not hold it for long.
+
+## Mounting
+
+Getting the tilt right usually means rails that can be adjusted, and bigbrovar's experience is that these are hard to find locally. In 2023 he could not find a quality rail in Abuja at all. His explanation is lack of demand: buyers under cost pressure treat rails, cable and lugs as extras, and installers leave them out to offer a cheaper quote. Ask what the panels will be mounted on before you agree a price.
 
 ## A tool for the job
 
