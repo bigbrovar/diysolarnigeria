@@ -72,12 +72,14 @@ This section is from manufacturers' guidance, not from group posts. See [Schneid
 
 ## Choosing the ratings
 
-Niyi Solar's figures:
+Typical figures:
 
 | | Surge current rating | Protection level (Up) |
 |---|---|---|
-| Type 1 | 40 to 65 kA | Coarser, for example 3,500 V |
-| Type 2 | 8 to 20 kA | Finer, 1,500 V or less |
+| Type 1 | Impulse current (Iimp) of 12.5 kA per pole or more | Coarser, for example 2,500 to 4,000 V |
+| Type 2 | Nominal current (In) of 5 to 20 kA, with a maximum (Imax) of about 40 kA | Finer, 1,500 V or less |
+
+The two ratings are measured with different test surges, so the numbers cannot be compared directly. A Type 1 is tested with a much longer surge than a Type 2.
 
 - **Up is the voltage the SPD lets through.** Lower is better for your equipment.
 - **Uc is the highest normal voltage it will sit at.** On a 230 V supply, an SPD with Uc 275 V gives finer protection than one with Uc 385 V.
@@ -115,7 +117,7 @@ Tighten the terminals properly. SPD data sheets give a minimum torque of around 
 
 bigbrovar's own arrangement:
 
-- Each string of panels comes down to the inverter board on its own cable, through its own single pole DC breaker. The strings are joined after the breakers.
+- Each string of panels comes down to the inverter board on its own cable, through its own DC breaker. Use a two-pole breaker, so that positive and negative are disconnected together. The strings are joined after the breakers.
 - Size each breaker at about 1.25 times the panel's short circuit current (Isc, on the panel label), and pick the nearest standard size. His strings are three panels in series, about 150 V and 14.6 A, on 16 A, 500 V DC breakers.
 - One DC SPD sits on the combined output of all the strings.
 

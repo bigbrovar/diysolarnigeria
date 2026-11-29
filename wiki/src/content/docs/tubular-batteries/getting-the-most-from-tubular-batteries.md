@@ -120,7 +120,7 @@ His reasons not to:
 His recommendation is to run lithium by itself and repurpose, donate or scrap the tubular bank.
 
 :::danger
-Niyi Solar has had tubular batteries explode twice in his career, both times with no warning sign beforehand, throwing acid everywhere. Wear safety goggles whenever you work on a battery bank.
+Niyi Solar has had tubular batteries explode twice in his career, both times with no warning sign beforehand, throwing acid everywhere. Wear safety goggles whenever you work on a battery bank. Flooded batteries give off hydrogen while charging, so keep the battery room ventilated and keep flames, sparks and cigarettes away from it.
 :::
 
 ## Peukert's law
