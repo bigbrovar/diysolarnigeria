@@ -13,6 +13,16 @@ sidebar:
 
 Many members started on tubular batteries before moving to lithium. bigbrovar's view is that understanding their limits lets you design around them.
 
+## What a small tubular system can do
+
+bigbrovar's own history, from a Nairaland post in 2024:
+
+- **First system:** a 1.2 kW inverter, 480 W of panels and two tubular batteries. It ran a 130 litre chest freezer for about 4 hours a day.
+- **Upgrade:** a 2.4 kW inverter and 1.8 kW of panels on the same batteries. That ran a two-bedroom flat completely off-grid for over two years.
+- **Across those years,** from 2016 to 2022, his 24 V systems powered a fridge, a freezer, a microwave and an iron.
+
+The battery did not change between the two. The panels and the way he used the system did.
+
 ## The limits
 
 | Limit | Figure | What it means |
@@ -52,16 +62,31 @@ bigbrovar's approach when he ran tubular batteries:
 
 His advice to a member asking about remote monitoring for a struggling tubular system was to fix the balance first. Monitoring shows you the problem, it does not solve it, and the money is often better spent on another panel.
 
+## Slow discharge gives you more
+
+A lead acid battery delivers more total energy when it is discharged slowly, and less when it is discharged fast. This is known as Peukert's law. A 90 W night load on two 200 Ah batteries is far below the 20 hour rate the label is based on, so bigbrovar was getting more out of the bank than its labelled capacity. The air conditioner example above is the same law working against you.
+
 ## Reading the voltage
 
-Tubular battery voltage drops a lot under load, and that worries people unnecessarily. bigbrovar's guide:
+Tubular battery voltage drops a lot under load, and that worries people unnecessarily. bigbrovar's guide for a 12 V battery:
 
 - A full battery taken off charge and put under load can fall to 12.4 V within 30 minutes. That is normal.
 - It can stay above 12 V until about 55% full, then drop towards 11.6 V.
 - Below 12 V under load does not mean the battery is failing. It is the voltage under that load.
 - The only voltage that tells you the state of charge is the resting voltage: disconnect all chargers and loads and let the battery settle for about 4 hours before measuring.
 
-This is also why a low-voltage cut-off can mislead. Depending on your loads, 11.5 V to 11.8 V under load may be a fair picture of 50% discharged.
+He tested this on his own 24 V, 400 Ah bank with a battery monitor, holding a steady load of about 30 A, a little above the recommended rate:
+
+| Time | Voltage | Capacity remaining |
+|---|---|---|
+| Start | 25.4 V | 400 Ah |
+| After about 1 hour | 24.3 V | 370 Ah |
+| After about 2 hours | 24.2 V | |
+| Down to half | Held at about 24.1 V | 200 Ah |
+
+The voltage fell by more than a volt in the first hour, which made him fear he had a bad bank. It then barely moved until half the capacity was gone. The early sag is how the battery behaves, not a fault.
+
+This is also why a low-voltage cut-off can mislead. Depending on your loads, 11.5 V to 11.8 V under load on a 12 V battery may be a fair picture of 50% discharged.
 
 ## Why a new tubular battery can disappoint
 
@@ -97,3 +122,13 @@ His recommendation is to run lithium by itself and repurpose, donate or scrap th
 :::danger
 Niyi Solar has had tubular batteries explode twice in his career, both times with no warning sign beforehand, throwing acid everywhere. Wear safety goggles whenever you work on a battery bank.
 :::
+
+## Peukert's law
+
+*This section is from published sources, not from group posts.*
+
+Peukert's law, published by the German scientist Wilhelm Peukert in 1897, describes how the usable capacity of a lead acid battery falls as the rate of discharge rises. A battery's labelled capacity is true only at the rate it was tested at, which for tubular batteries is usually the 20 hour rate (C20). Discharge it faster and it delivers fewer amp-hours. Discharge it slower and it delivers somewhat more.
+
+For safety when working on flooded batteries, follow the maker's instructions. Trojan's guidance, covered in [Charging tubular batteries](/wiki/tubular-batteries/charging-tubular-batteries/), is to add water only after a full charge.
+
+Source: [Peukert's law](https://en.wikipedia.org/wiki/Peukert%27s_law), Wikipedia. bigbrovar cited the same page in the group.

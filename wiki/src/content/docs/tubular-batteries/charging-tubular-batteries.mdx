@@ -63,6 +63,15 @@ Because the charger does not limit current during bulk, the limit has to come fr
 - **Run heavy loads at midday.** A fridge, freezer or pump running while the sun is strong takes current that would otherwise be forced into the battery.
 - **Cap the controller's output** only as a last resort. On most controllers the cap applies to everything, not only the battery. bigbrovar's example: a 50 A cap on a 24 V system turns a 3 kW array into roughly a 1.4 kW one, so loads above that start draining the battery even in full sun. A controller with a battery current sensor avoids this, because it limits only what goes into the battery.
 
+## Equalisation in practice
+
+Not every charger handles equalisation well. From bigbrovar's Nairaland posts in his flooded battery years:
+
+- His 24 V flooded bank reached close to 32 V during equalisation. The Su-Kam inverter he used first held firm at that voltage every time.
+- Some charge controllers decide for themselves when to equalise, on a timer inside their charge algorithm. If yours does, and you are not at home to watch it, his suggestions were to raise the absorption voltage to force a fuller charge, or to set the equalisation to run more often.
+
+Check what your own inverter does at equalisation voltage before you rely on it. Not every inverter stays on at a voltage that high.
+
 ## Signs of undercharging
 
 A battery that runs down faster than it should is often not getting a full charge. bigbrovar's checklist:

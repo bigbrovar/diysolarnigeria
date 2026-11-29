@@ -100,14 +100,9 @@ The wiki lives in `wiki/` and is published at `/wiki/` on the same address as th
 
 ### Draft or live
 
-The wiki is published at `/wiki/` but the calculator does not link to it, so only people who are given the address will find it.
+The wiki is live at `/wiki/`, and the calculator's header has a "Read the wiki" button that links to it.
 
-While `draft` is `true` in `wiki/src/site.config.js`, every wiki page shows a "Draft for review" banner and asks search engines not to list it.
-
-To go live:
-
-1. Set `draft` to `false` in `wiki/src/site.config.js`.
-2. To link to the wiki from the calculator, add `<a class="btn" href="/wiki/">Read the wiki</a>` beside the share button in `template.html`.
+`draft` in `wiki/src/site.config.js` controls a review mode. Set it to `true` and every wiki page shows a "Draft for review" banner and asks search engines not to list it. Set it back to `false` to go live again.
 
 ### Read or edit it on your computer
 

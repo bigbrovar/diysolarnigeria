@@ -15,6 +15,16 @@ import Schematic from '../../../components/Schematic.astro';
 
 This is the highest current connection in the system. bigbrovar's warning: DC is not forgiving like AC. It is high current, it does not alternate, and once an arc starts it is hard to break. If you can spend millions of naira on a battery and inverter, you can spend properly on the cabling.
 
+## Why DC needs more care than AC
+
+People take DC lightly because low voltage DC does not shock the way mains does. bigbrovar's explanation of why that is a mistake:
+
+- **AC is easy to interrupt.** Its voltage passes through zero many times a second, so a breaker can open the circuit at a moment when there is nothing to break. AC at mains voltage also carries less current for the same power: 5 kW at 230 V is about 22 A.
+- **DC never passes through zero.** It is constant. Open a DC circuit under load and the current tries to keep flowing through the air as an arc.
+- **The same power is far more current.** 5 kW at 48 V is about 100 A.
+
+Breaking a DC circuit needs the contacts pulled much further apart than for AC. That is why an AC breaker must never be used on DC, and why a breaker for a battery is a physically large device.
+
 ## Cable size
 
 | System | Minimum | Recommended | Source |
@@ -57,6 +67,14 @@ AshipaEk0's points on choosing one:
 - Rate it for the combined current. If each pack can deliver 100 A, two packs need a busbar rated for at least 200 A.
 - Thicker copper is better.
 
+## Check the busbar's voltage rating
+
+Check a busbar's voltage rating as well as its current rating. bigbrovar reviewed a fire in a member's system that started at a busbar sold for 12 V and 24 V use, installed on a higher voltage system. His points:
+
+- The rated voltage of a busbar or breaker is the voltage at which it can operate safely. It matters as much as the current rating.
+- The failure did not start on the day it was noticed. The bar would have been running very hot for some time before it caught fire.
+- He nearly bought the same type for his own combiner box, and rejected it after reading the specification.
+
 ## Paralleling batteries: do not daisy chain
 
 In a daisy chain the charger and load connect to battery A, A connects to B, and B connects to C. bigbrovar on why that is wrong:
@@ -78,6 +96,17 @@ AshipaEk0's checklist:
 6. Watch them for a few days. They should charge and discharge at similar, not identical, rates.
 
 Expect to lose communication between the battery and the inverter when you do this.
+
+## Battery communication
+
+Where the BMS talks to the inverter, bigbrovar's summary of what passes between them:
+
+- The battery reports its state of charge, voltage, current, temperature and alarms.
+- It can also direct the charge: the voltage to charge to, and how long to hold it.
+- The link is CAN or RS485, depending on what the inverter supports.
+- With several packs, the inverter connects to one master pack and the others chain from it. The inverter then sees the total capacity.
+
+He runs a DIY battery with a JK BMS on a Victron system this way, using the Pylontech CAN protocol, which both sides support.
 
 ## Terminals
 

@@ -20,6 +20,18 @@ Your panels sit outside on the roof, joined to your inverter by a long cable. bi
 
 His comparison: surge protection is like a seat belt and an airbag. It does not guarantee you survive the accident. It improves your chances.
 
+## What you are protecting against
+
+From bigbrovar's Nairaland posts:
+
+- **Direct strikes are rare, and nothing stops one.** No SPD or breaker protects against a direct hit.
+- **Most damage comes indirectly.** A nearby strike induces a surge in cables. Surges also arrive through the public supply, the panels, and aerial or satellite cables.
+- **Switching off a breaker is not protection.** It does not reliably stop the discharge from a nearby strike.
+- **Lightning is still not fully understood.** Opinions differ on the best protection, and there is no guaranteed solution.
+- **Active lightning protection is costly.** In 2021 he priced one active lightning conductor at over ₦1 million for the device alone.
+
+His recommendation is the affordable part: fit SPDs, keep the earth system sound, and expect no guarantee.
+
 ## Defence in depth
 
 There is no single device that does the job. bigbrovar's order of priority:
@@ -73,6 +85,20 @@ Niyi Solar's figures:
 
 An SPD wears out. Niyi Solar's guide is that one can typically take about 19 hits at half its rated surge current before it fails. If yours fails early, either it was hit harder than you think or it has been taking surges unnoticed for some time.
 
+## What bigbrovar checks on the label
+
+The three figures bigbrovar tells people to check on an AC surge protector:
+
+| Figure | What it is | What he looks for on a 230 V supply |
+|---|---|---|
+| Voltage rating (Uc) | The highest normal voltage the device will sit at | About 300 to 350 V |
+| Maximum discharge current (Imax) | The largest surge it can divert | Up to about 40 kA for a Type 2 |
+| Protection level (Up) | The voltage it lets through to your equipment | About 1.4 to 1.5 kV. Lower is better. |
+
+His own devices: a Schneider iPRD40r Type 2 on the AC side, rated 350 V, and a Midnite 300 V DC surge protector on the panel side, where his array's open circuit voltage is about 150 V.
+
+Type 1 devices are hard to find in Nigeria. In 2025 he could not find one from the usual brands in the local market, and bought from an overseas marketplace. What he checked on the listing was a stated IEC 61643 standard. Do your own checks on anything bought that way.
+
 ## Where it sits in the circuit
 
 Niyi Solar's order, from the source to the equipment:
@@ -98,3 +124,27 @@ bigbrovar's own arrangement:
 In that drawing each string has its own fuses, SPD and breaker, which is how Project Anor builds a combiner box. bigbrovar's own system uses one SPD after the strings are joined. Both protect the cable run into the house.
 
 The breakers protect the strings from each other and from a fault at the controller. The SPD protects the system and the house from a surge arriving on the solar cable.
+
+## Give a DC surge protector voltage headroom
+
+A surge protector can be destroyed without any surge. bigbrovar diagnosed one that had melted on a member's system:
+
+- The string was nine panels in series, each with an open circuit voltage of 49 V. That is 441 V at standard test conditions.
+- Panel voltage rises as the panels get cooler. On a cool, clear morning, or when the sun comes out just after rain, that string could pass 460 V.
+- The surge protector was rated 500 V.
+
+Running at 440 V or more on a 500 V device left almost no margin. The component inside a surge protector that absorbs surges begins to leak a tiny current when the voltage sits that close to its limit. The leak makes heat, heat lowers its resistance, it leaks more, and it ends in thermal runaway. His advice for that string was a 600 V or 1,000 V DC device.
+
+The same reasoning gives his rule for smaller systems: on a controller with a 150 V input limit, use a DC surge protector rated 200 to 300 V.
+
+## What the standards say about the three types
+
+*This section is from published sources, not from group posts.*
+
+- **The types are defined by how the device is tested.** Schneider Electric's Electrical Installation Guide lists the test wave for each: Type 1 with a 10/350 microsecond current wave, Type 2 with an 8/20 wave, and Type 3 with a combined 1.2/50 voltage and 8/20 current wave. The 10/350 wave lasts far longer, which is why a Type 1 is the one built for lightning current.
+- **Type 1 has its own rating, Iimp.** The guide defines it as the peak of a 10/350 current that the device can discharge.
+- **When a Type 1 is called for.** Schneider's guidance is to use a Type 1 where the building has a lightning rod, or one stands within 50 m, and always to follow it with a Type 2.
+- **Type 3 never works alone.** It has a low discharge capacity and is fitted only as a supplement to a Type 2, near sensitive equipment.
+- **Combined devices exist.** A Type 1+2 device combines protection against direct and indirect lightning in one unit.
+
+Sources: [Electrical Installation Guide, the surge protection device](https://www.electrical-installation.org/enwiki/The_Surge_Protection_Device_(SPD)) (Schneider Electric), [Schneider Electric, types of SPD](https://www.se.com/be/en/faqs/FAQ000268561), [Hager, surge protection](https://www.hager.com/uk/support/regulations-18th-edition/surge-protection).

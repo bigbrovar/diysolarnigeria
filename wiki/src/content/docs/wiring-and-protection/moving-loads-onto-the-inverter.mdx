@@ -19,6 +19,34 @@ Separate them. LifeofDan-EL asked the group this in 2023, noting that the homes 
 This is mains wiring. Get a qualified electrician to do it. This page is so you know what a correct job looks like and can check the work.
 :::
 
+## Decide what goes on the inverter
+
+bigbrovar's starting point is needs and wants. Solar works best when it powers what you need and grows towards what you would like.
+
+| Group | Examples | Where it goes |
+|---|---|---|
+| Essential | Lights, fans, TV, laptops, router | On the inverter, day and night |
+| Opportunity loads | Fridge, freezer, pump, water heater | On the inverter, but timed to run in daylight |
+| Heavy | Non-inverter air conditioners, electric cookers | On the grid, or on an inverter sized for them |
+
+His reasoning for each:
+
+- **Essential loads are small.** A well planned set draws little, so a modest battery carries it through the night.
+- **Opportunity loads use sunlight directly.** A fridge or freezer on a cheap smart plug, timed for about 8 am to 4 pm, runs from the panels and stays off the battery. See [Sizing a system in four steps](/wiki/plan-your-system/sizing-your-system/).
+- **Heavy loads decide the size of everything.** A non-inverter air conditioner can demand five to eight times its rated power for a few seconds at every start. That repeated inrush wears out a transformerless inverter. An inverter air conditioner starts gently and is much kinder to the inverter that feeds it.
+
+If your grid supply is good, his suggestion is to design solar for the essentials and leave the heavy loads on the grid.
+
+## How bigbrovar splits his own house
+
+bigbrovar's current home has five air conditioners, three water heaters, an electric oven, a pump and coolers. One inverter could not carry that alongside the essentials, so the loads are divided between machines, as he described on Nairaland in 2025:
+
+- A 6 kVA inverter with built-in solar chargers runs the essential loads and the sockets.
+- A 10 kVA low frequency inverter runs the heavy appliances: air conditioners, heaters and the cooker. He chose a transformer-based design for that job because it copes with heavy starting loads.
+- A 2.2 kW micro inverter on the AC side takes part of the heavy load off the big inverter, and let him add panels without another charge controller.
+
+Most homes need nothing like this. The principle carries over to any size: give the essentials their own supply, and do not let the heavy loads share it by accident.
+
 ## The correct way
 
 <Schematic name="changeover" />
@@ -58,3 +86,20 @@ Sharing one neutral between the mains side and the inverter side has been remove
 - Constant nuisance tripping if you have an RCD or ELCB.
 
 That last point explains why the practice survives. An installation with no safety devices seems to work fine with shared neutrals. Fit the safety devices a proper installation needs and the fault shows itself.
+
+## What published guidance says
+
+*This section is from published sources, not from group posts.*
+
+The usual way to give an inverter its own loads is a separate board for the backed-up circuits, fed from the inverter's output. Published guidance agrees on these points:
+
+- **Backed-up circuits need RCD protection.** Energy Safe Victoria, an Australian electrical regulator, states that any circuits altered to be backed up by a multiple mode inverter must have RCD protection, of the type the inverter maker specifies. It describes partial backup as moving chosen circuits, such as lighting and the power for a fridge or pump, onto the inverter's stand-alone output, while the other circuits stay as they were.
+- **The RCD goes before the loads.** Victron's Wiring Unlimited says an RCD has to be mounted before the installation is split into groups of circuits.
+- **Neutral and earth must be bonded once, not twice.** The same book lists a double neutral to earth link as a cause of RCDs tripping for no apparent reason.
+- **Inverters handle the neutral differently.** A technical article by GSES, an Australian solar training body, explains that some inverters open the neutral connection when they switch to backup power and others keep it connected. The wiring of the backed-up board has to suit the inverter you have.
+
+An RCD works by comparing the current in the live with the current in the neutral. For that to work, the neutral of every backed-up circuit has to return through the same RCD as its live. This is why an electrician moves both the live and the neutral of each chosen circuit to the new board, and gives that board its own neutral bar.
+
+Follow your inverter's installation manual for how its output neutral is to be connected and earthed. See also [Earthing](/wiki/wiring-and-protection/earthing/).
+
+Sources: [Energy Safe Victoria, multiple mode inverters and RCDs](https://energysafe.vic.gov.au/industry-guidance/electrical/electrical-technical-information/eis-008-multiple-mode-inverters-rcd), [Victron Wiring Unlimited, ground, earth and electrical safety](https://www.victronenergy.com/media/pg/The_Wiring_Unlimited_book/en/ground,-earth-and-electrical-safety.html), [GSES, managing the neutral connection](https://www.gses.com.au/using-solar-and-battery-hybrid-inverters-for-emergency-circuits-managing-the-neutral-connection/).
