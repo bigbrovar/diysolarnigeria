@@ -14,6 +14,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <a href={`${base}/about/disclaimer/`}>Read the full disclaimer</a>.
 </aside>
 
+<p class="licence">
+  Articles are licensed under{' '}
+  <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>:
+  share and adapt with credit, not for commercial use.{' '}
+  <a href={`${base}/about/licence/`}>Licence details</a>.
+</p>
+
 <Default><slot /></Default>
 
 <style>
@@ -27,6 +34,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     line-height: 1.6;
     color: var(--sl-color-gray-2);
     background: var(--sl-color-gray-6);
+  }
+  .licence {
+    margin-top: 0.75rem;
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+  }
+  .licence a {
+    color: var(--sl-color-text-accent);
   }
   .disclaimer a {
     color: var(--sl-color-text-accent);
