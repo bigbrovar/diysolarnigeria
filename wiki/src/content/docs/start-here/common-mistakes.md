@@ -31,6 +31,7 @@ sidebar:
 | Trusting the capacity on the label | Capacity is often inflated, on tubular and lithium alike. | [What to check before you buy](/wiki/buying/what-to-check-before-you-buy/) |
 | Charging lithium to the maximum every day | The last part of the charge adds almost no capacity and puts the most stress on the cells. | [What voltage to charge LiFePO4 cells to](/wiki/lithium-batteries/charge-voltage/) |
 | Assembling lithium cells without top balancing | One cell fills first and stops the charge while the others are still short. | [Top balancing lithium cells](/wiki/lithium-batteries/top-balancing/) |
+| Putting the inverter or battery in a hot, dusty or unventilated place | Heat cuts the power an inverter can sustain and shortens battery life. | [Where to install the inverter and battery](/wiki/wiring-and-protection/where-to-install-the-equipment/) |
 | Relying on the BMS to do the charger's job | bigbrovar: the BMS is the last line of defence, not the first. | [The BMS](/wiki/lithium-batteries/the-bms/) |
 
 ## Wiring and safety

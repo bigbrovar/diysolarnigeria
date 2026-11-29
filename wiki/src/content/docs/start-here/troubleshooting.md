@@ -23,7 +23,7 @@ If you smell burning, see melted insulation, or get a shock from anything, switc
 |---|---|---|
 | Trips when the fridge, freezer, pump or air conditioner starts | Start-up surge. The appliance draws several times its running power for a moment. | [Pumps, fridges, heaters and other heavy loads](/wiki/appliances/pumps-fridges-heaters-and-heavy-loads/) |
 | Trips or goes into error when mains supply returns | A neutral shared between the inverter's circuits and the mains circuits, or live and neutral swapped somewhere on the mains side. Niyi Solar names this as the usual story behind it. | [Moving house loads onto the inverter](/wiki/wiring-and-protection/moving-loads-onto-the-inverter/) |
-| Shuts down on hot afternoons under a load it carries at night | Heat. An inverter's rating falls as it gets hotter. Niyi Solar's example is a 5 kVA unit rated for 4 kW at 25°C and about 3 kW at 65°C. Its over-temperature protection acts before any damage is done. | [Low frequency or high frequency inverter?](/wiki/inverters/low-frequency-or-high-frequency/) |
+| Shuts down on hot afternoons under a load it carries at night | Heat. An inverter's rating falls as it gets hotter. Niyi Solar's example is a 5 kVA unit rated for 4 kW at 25°C and about 3 kW at 65°C. Its over-temperature protection acts before any damage is done. | [Where to install the inverter and battery](/wiki/wiring-and-protection/where-to-install-the-equipment/) |
 | Overloads below its rated power | Many inverters deliver less than their label. AshipaEk0: a unit sold as 3.5 kW may give 2.8 to 3 kW. Motor loads also use up capacity without doing useful work. | [What to check before you buy](/wiki/buying/what-to-check-before-you-buy/) |
 | RCD trips constantly | A second neutral to earth bond somewhere, a shared neutral, or wiring faults that were always there. | [Earthing](/wiki/wiring-and-protection/earthing/) |
 | Everything stays off in full sun after a flat battery | On an AC-coupled system, a deadlock. The grid-tie inverter is waiting for a waveform the battery inverter is no longer producing. | [AC coupling](/wiki/inverters/ac-coupling/) |
@@ -34,7 +34,7 @@ For overloads, Niyi Solar's approach on inverters with two outputs is to put ess
 
 | Symptom | Likely cause | Read |
 |---|---|---|
-| Charging stops early, with one cell much higher than the rest | The cells are out of balance. One fills first and the BMS stops the charge to protect it. | [Top balancing lithium cells](/wiki/lithium-batteries/top-balancing/) |
+| Charging stops early, with one cell much higher than the rest | The cells are out of balance. One fills first and the BMS stops the charge to protect it. | [Fixing cell imbalance on a JK inverter BMS](/wiki/lithium-batteries/fixing-cell-imbalance-jk-bms/), then [Top balancing lithium cells](/wiki/lithium-batteries/top-balancing/) |
 | The battery percentage is clearly wrong | The percentage is an estimate. See below. | [The BMS](/wiki/lithium-batteries/the-bms/) |
 | Settings act at the wrong voltage | The BMS voltage reading is off. bigbrovar's example is a battery really at 54.1 V reported as 55.0 V. Calibrate it. | [The BMS](/wiki/lithium-batteries/the-bms/) |
 | Inverter and battery will not communicate | The two sides do not implement the same protocol properly, which is common when brands are mixed. | [Connecting the battery to the inverter](/wiki/wiring-and-protection/connecting-the-battery-to-the-inverter/) |
@@ -82,7 +82,7 @@ Before reconnecting any pack to a live bank, bring the two to the same voltage.
 |---|---|---|
 | An appliance gives a shock | A missing or broken earth, or leakage in the appliance. Stop using it until it is found. | [Earthing](/wiki/wiring-and-protection/earthing/) |
 | Voltage on the neutral | A fault on the supply or in the wiring. Adding earth rods hides it and does not fix it. | [Earthing](/wiki/wiring-and-protection/earthing/) |
-| A cable, lug or busbar is hot | Undersized cable, a loose or badly crimped connection, or a part used above its rating. Switch off and fix it. Heat comes before fire. | [Connecting the battery to the inverter](/wiki/wiring-and-protection/connecting-the-battery-to-the-inverter/) |
+| A cable, lug or busbar is hot | Undersized cable, a loose or badly crimped connection, or a part used above its rating. Switch off and fix it. Heat comes before fire. | [Where to install the inverter and battery](/wiki/wiring-and-protection/where-to-install-the-equipment/) and [Connecting the battery to the inverter](/wiki/wiring-and-protection/connecting-the-battery-to-the-inverter/) |
 | A circuit is live with its breaker off | A shared neutral, or the inverter feeding a board that was thought to be on mains only. | [Moving house loads onto the inverter](/wiki/wiring-and-protection/moving-loads-onto-the-inverter/) |
 
 ## Error codes
