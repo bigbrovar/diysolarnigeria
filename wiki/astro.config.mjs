@@ -33,6 +33,7 @@ export default defineConfig({
       sidebar: [
         { label: 'Solar calculator', link: `${SITE}/` },
         { label: 'About this wiki', items: [{ autogenerate: { directory: 'about' } }] },
+        { label: 'Start here', items: [{ autogenerate: { directory: 'start-here' } }] },
         { label: 'Plan your system', items: [{ autogenerate: { directory: 'plan-your-system' } }] },
         { label: 'Solar panels', items: [{ autogenerate: { directory: 'panels' } }] },
         { label: 'Inverters', items: [{ autogenerate: { directory: 'inverters' } }] },
