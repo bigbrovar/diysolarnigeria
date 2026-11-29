@@ -94,7 +94,7 @@ Gbenro's notes on inverter brands from November 2026, checked against Nigerian d
 | Sungrow | Low voltage hybrids for homes. Its high voltage equipment here is for commercial sites only. |
 | GoodWe | Stocked by some dealers. Support is thinner, so confirm who will honour the warranty. |
 
-He uses Aurora in his own house.
+Aurora is the brand he uses himself.
 
 ## Low voltage or high voltage batteries
 

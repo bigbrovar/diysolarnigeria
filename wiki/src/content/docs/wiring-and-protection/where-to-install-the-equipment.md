@@ -49,7 +49,7 @@ bigbrovar asked Victron about fine dust and was told:
 - The system should be built into a cabinet that is ventilated through filters, so fine dust does not build up inside.
 - In another message, it suggested air conditioning to bring the room temperature down.
 
-His inverter was not outdoors. It was on an enclosed balcony with one small opening, and dust still got in.
+His inverter was not outdoors. It was in an enclosed space with one small opening, and dust still got in.
 
 The lesson applies to any brand: an inverter pulls air through itself to stay cool, and whatever is in that air ends up inside it.
 

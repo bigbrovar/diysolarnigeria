@@ -238,7 +238,7 @@ LifeofDan-EL keeps a similar record of each day's highest solar output and highe
 ## Beyond these
 
 - **Slow the charge as the battery fills.** bigbrovar's system reduces the charge current from 160 A down to 30 A at 98%, on a 560 Ah bank, so the balancer has time to work. That needs a system where the battery, inverter and charge controllers all report to one controller. He runs his automations in Node-RED on a Victron system. See [Top balancing lithium cells](/wiki/lithium-batteries/top-balancing/).
-- **No electronics at all.** Sanusi's borehole pumps are started and stopped by float switches in the overhead tanks.
+- **No electronics at all.** One member's water pumps are started and stopped by float switches in the overhead tanks.
 
 For writing your own, see Home Assistant's [automation documentation](https://www.home-assistant.io/docs/automation/).
 

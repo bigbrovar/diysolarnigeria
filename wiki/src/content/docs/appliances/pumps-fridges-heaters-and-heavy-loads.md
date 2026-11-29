@@ -45,8 +45,8 @@ A 4,000 W total needs a 5 kVA inverter by that sum. Use the surge-inclusive tota
 - **Large pumps want a transformer-based inverter.** AshipaEk0 puts the line at about 2 hp for submersible pumps, and includes surface pumps with them. See [Low frequency or high frequency inverter?](/wiki/inverters/low-frequency-or-high-frequency/)
 - **A pump raises your peak, not your average.** bigbrovar's house at the time averaged under 1.5 kW, and rose to about 2.5 kW only when the pump and an air conditioner ran together. Size the inverter for that moment.
 - **Pump in daylight.** bigbrovar lists the water pump among the loads to run at midday, when the panels can carry it and the battery is not involved.
-- **Float switches keep it simple.** Sanusi uses float switches in his overhead tanks so the borehole pumps start and stop by water level, with nobody watching.
-- **A separate inverter is an option on big sites.** Sanusi runs one inverter for the house and a second for everything outdoors: borehole, pressure and irrigation pumps and the heater.
+- **Float switches keep it simple.** One member uses float switches in the overhead tanks, so the pumps start and stop by water level with nobody watching.
+- **A separate inverter is an option on big sites.** One member runs one inverter for the house and a second for the outdoor loads, which are mostly pumps.
 
 ## Fridges and freezers
 
