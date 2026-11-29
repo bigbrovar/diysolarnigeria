@@ -33,9 +33,9 @@ AshipaEk0 notes one real benefit of a proper three-phase supply: it lets you spr
 ## A single-phase inverter is usually right
 
 - **Gbenro:** single-phase inverters suit homes and small businesses, are simpler and cost less. Three-phase inverters are for large motors and industrial equipment that need three phases.
-- **Sanusi's house** is the working example. It is wired for three phases but powered from one. His inverters are single-phase: one bank for indoors, one for outdoors, and separate units for car chargers.
+- **One member's house** is a working example. It is wired for three phases but powered from one, and all of its inverters are single-phase, with the heavy loads given inverters of their own.
 
-Sanusi's point about electric car charging applies to any big load. You do not need three phases for it unless you want to charge very fast, at about 21 kW. He limits his chargers to 16 A, about 3.5 kW each, and prefers slow charging.
+The same member's point about electric car charging applies to any big load. You do not need three phases for it unless you want to charge very fast, at about 21 kW. Charging limited to 16 A, about 3.5 kW, runs happily on a single phase.
 
 ## Do not feed the inverter into one phase of the main board
 

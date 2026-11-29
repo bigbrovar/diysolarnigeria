@@ -42,7 +42,7 @@ A poor installation leaves solar output on the table for the life of the system.
 
 ## When the roof does not face south
 
-bigbrovar's own roof has no south face. It faces south-east (124° azimuth) and north-west (305° azimuth). His simulated results:
+bigbrovar's own roof has no south face. It faces south-east and north-west. His simulated results:
 
 | Array | Direction | Output compared with an ideal south-facing install |
 |---|---|---|
@@ -53,7 +53,7 @@ He keeps both on purpose. In rainy season the morning can be cloudy while the la
 
 ## Mounting
 
-Getting the tilt right usually means rails that can be adjusted, and bigbrovar's experience is that these are hard to find locally. In 2023 he could not find a quality rail in Abuja at all. His explanation is lack of demand: buyers under cost pressure treat rails, cable and lugs as extras, and installers leave them out to offer a cheaper quote. Ask what the panels will be mounted on before you agree a price.
+Getting the tilt right usually means rails that can be adjusted, and bigbrovar's experience is that these are hard to find locally. In 2023 he could not find a quality rail in his city at all. His explanation is lack of demand: buyers under cost pressure treat rails, cable and lugs as extras, and installers leave them out to offer a cheaper quote. Ask what the panels will be mounted on before you agree a price.
 
 ## A tool for the job
 

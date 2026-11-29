@@ -15,7 +15,7 @@ The mount has to do two things for many years: hold the panels at the right angl
 
 ## A block base for flat roofs and the ground
 
-Niyi Solar has used this on his own roof and on several jobs, with good results.
+Niyi Solar has used this himself and on several jobs, with good results.
 
 **What you need:** ordinary 9 inch concrete blocks, L-shaped aluminium bar, concrete, and standard solar mounting rail.
 
@@ -55,7 +55,7 @@ Samil, to a member planning to put panels on a raised frame: this is more a civi
 
 Proper rails matter most here, because they are what allow the tilt to be set instead of simply following the roof.
 
-bigbrovar's experience is that adjustable rails are hard to find locally. In 2023 he could not find a quality rail in Abuja at all. His explanation is lack of demand: buyers under cost pressure treat rails, cable and lugs as extras, and installers leave them out to offer a cheaper quote.
+bigbrovar's experience is that adjustable rails are hard to find locally. In 2023 he could not find a quality rail in his city at all. His explanation is lack of demand: buyers under cost pressure treat rails, cable and lugs as extras, and installers leave them out to offer a cheaper quote.
 
 Before you agree a price, ask:
 

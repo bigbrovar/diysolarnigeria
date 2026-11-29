@@ -58,7 +58,7 @@ See [Air conditioners on solar](/wiki/appliances/air-conditioners-on-solar/).
 
 Where the inverter lives matters as much as which kind it is. bigbrovar wrote to Victron about fine dust and was told that dust, high humidity and corrosive air can shorten the life of its units, and that the designs are not made for extreme environments. Victron's advice to him was to build the system into a cabinet ventilated through filters, and in another message it suggested air conditioning to bring the room temperature down.
 
-His inverter was not outdoors. It was on an enclosed balcony with one small opening, and dust still got in.
+His inverter was not outdoors. It was in an enclosed space with one small opening, and dust still got in.
 
 His point for buyers: premium equipment designed for cool, clean climates carries extra costs of ownership here. Plan a clean, cool, ventilated place for any inverter before you buy it.
 
