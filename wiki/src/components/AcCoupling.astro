@@ -1,0 +1,166 @@
+---
+// Animated explainer for AC coupling, drawn in the style of the Rana dashboard:
+// dark cards, a faint track for every cable, and a streak of light that moves
+// the way power flows. DC is orange, AC is blue.
+//
+// Three states, chosen with the buttons. Without JavaScript the first state shows.
+const states = [
+  { id: '1', label: 'Sun up, loads running' },
+  { id: '2', label: 'More solar than the house needs' },
+  { id: '3', label: 'Battery full' },
+];
+---
+
+<figure class="acx" data-s="1">
+  <div class="acx-tabs" role="group" aria-label="Choose a situation">
+    {states.map((s) => (
+      <button type="button" data-set={s.id} aria-pressed={s.id === '1' ? 'true' : 'false'}>{s.label}</button>
+    ))}
+  </div>
+
+  <div class="acx-scroll">
+    <svg viewBox="0 0 760 430" role="img" aria-label="AC coupling: a Deye micro inverter on the AC output of a Victron inverter, with the battery and a charge controller on the DC side.">
+      <!-- Tracks. Each is a faint line plus a moving streak. -->
+      <g class="trk dc t-pv-mppt"><path d="M120 92 V150" pathLength="100" /><path class="s" d="M120 92 V150" pathLength="100" /></g>
+      <g class="trk dc t-mppt-bat"><path d="M120 222 V290" pathLength="100" /><path class="s" d="M120 222 V290" pathLength="100" /></g>
+      <g class="trk dc t-bat-inv"><path d="M220 330 H280" pathLength="100" /><path class="s" d="M220 330 H280" pathLength="100" /></g>
+      <g class="trk ac t-inv-bus"><path d="M480 330 H520" pathLength="100" /><path class="s" d="M480 330 H520" pathLength="100" /></g>
+      <g class="trk ac t-bus-load"><path d="M520 330 H560" pathLength="100" /><path class="s" d="M520 330 H560" pathLength="100" /></g>
+      <g class="trk dc t-pv-micro"><path d="M650 92 V150" pathLength="100" /><path class="s" d="M650 92 V150" pathLength="100" /></g>
+      <g class="trk ac t-micro-bus"><path d="M650 222 V256 H520 V330" pathLength="100" /><path class="s" d="M650 222 V256 H520 V330" pathLength="100" /></g>
+      <circle class="node" cx="520" cy="330" r="5" />
+
+      <!-- Cards -->
+      <g class="card">
+        <rect x="20" y="20" width="200" height="72" rx="18" />
+        <text class="t" x="38" y="50">Solar panels</text>
+        <text class="m" x="38" y="72">Main array, DC</text>
+      </g>
+      <g class="card">
+        <rect x="20" y="150" width="200" height="72" rx="18" />
+        <text class="t" x="38" y="180">Charge controller</text>
+        <text class="m" x="38" y="202">Victron MPPT, DC coupled</text>
+      </g>
+      <g class="card">
+        <rect x="20" y="290" width="200" height="80" rx="18" />
+        <text class="t" x="38" y="322">Lithium battery</text>
+        <text class="m bat b1" x="38" y="346">In use</text>
+        <text class="m bat b2" x="38" y="346">Charging from the surplus</text>
+        <text class="m bat b3" x="38" y="346">Full</text>
+      </g>
+      <g class="card">
+        <rect x="280" y="290" width="200" height="80" rx="18" />
+        <text class="t" x="298" y="322">Battery inverter</text>
+        <text class="m" x="298" y="346">Victron MultiPlus-II</text>
+      </g>
+      <g class="card">
+        <rect x="550" y="20" width="200" height="72" rx="18" />
+        <text class="t" x="568" y="50">Solar panels</text>
+        <text class="m" x="568" y="72">Second array, DC</text>
+      </g>
+      <g class="card">
+        <rect x="550" y="150" width="200" height="72" rx="18" />
+        <text class="t" x="568" y="180">Micro inverter</text>
+        <text class="m mi m12" x="568" y="202">Deye, at full output</text>
+        <text class="m mi m3" x="568" y="202">Deye, cutting back</text>
+      </g>
+      <g class="card">
+        <rect x="560" y="290" width="190" height="80" rx="18" />
+        <text class="t" x="578" y="322">House loads</text>
+        <text class="m" x="578" y="346">AC</text>
+      </g>
+
+      <!-- Frequency readout on the AC output -->
+      <g class="freq">
+        <rect x="300" y="226" width="160" height="40" rx="20" />
+        <text class="m" x="318" y="251">AC output</text>
+        <text class="f f12" x="442" y="251" text-anchor="end">50.0 Hz</text>
+        <text class="f f3" x="442" y="251" text-anchor="end">51.0 Hz</text>
+      </g>
+      <path class="lead" d="M380 266 V290" />
+
+      <!-- Key -->
+      <g class="key">
+        <path class="kdc" d="M300 404 H326" /><text class="m" x="334" y="408">DC</text>
+        <path class="kac" d="M376 404 H402" /><text class="m" x="410" y="408">AC</text>
+      </g>
+    </svg>
+  </div>
+
+  <figcaption>
+    <p class="c c1"><strong>Sun up, loads running.</strong> The micro inverter feeds the house directly as AC. The battery inverter supplies the waveform it locks on to, and makes up any shortfall from the battery. The charge controller charges the battery on the DC side.</p>
+    <p class="c c2"><strong>More solar than the house needs.</strong> The surplus from the micro inverter flows backwards through the battery inverter and charges the battery. Nothing has to be switched. The frequency stays at 50 Hz.</p>
+    <p class="c c3"><strong>Battery full.</strong> There is nowhere for the surplus to go, so the battery inverter raises the frequency of its output. The micro inverter sees the higher frequency and cuts its output back to what the house is using. The frequency shown is an example.</p>
+  </figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll('.acx').forEach((fig) => {
+    fig.querySelectorAll('button[data-set]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        fig.setAttribute('data-s', btn.getAttribute('data-set') || '1');
+        fig.querySelectorAll('button[data-set]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      });
+    });
+  });
+</script>
+
+<style>
+  .acx {
+    --x-bg: #060709; --x-card: #131519; --x-inset: #1d2026; --x-text: #f4f5f7; --x-muted: #9097a3;
+    --x-dc: #f28c38; --x-ac: #5b9df5; --x-battery: #45c486;
+    margin: 1.5rem 0; padding: 14px; border-radius: 22px; background: var(--x-bg); color: var(--x-text);
+    font-family: 'Manrope', 'Figtree', system-ui, sans-serif;
+  }
+  .acx-tabs { display: flex; gap: 6px; overflow-x: auto; margin: 0 0 10px; }
+  .acx-tabs button {
+    flex: 1 0 auto; min-height: 36px; margin: 0; padding: 0 12px; border: 0; border-radius: 999px;
+    background: var(--x-card); color: var(--x-muted); font: 700 12px/1 inherit; font-family: inherit; cursor: pointer;
+  }
+  .acx-tabs button[aria-pressed='true'] { background: var(--x-inset); color: var(--x-text); }
+  .acx-tabs button:focus-visible { outline: 2px solid var(--x-ac); outline-offset: 2px; }
+  .acx-scroll { overflow-x: auto; }
+  .acx svg { display: block; width: 100%; min-width: 620px; height: auto; margin: 0; }
+
+  .acx .card rect { fill: var(--x-card); }
+  .acx .freq rect { fill: var(--x-inset); }
+  .acx text { font-family: inherit; }
+  .acx .t { fill: var(--x-text); font-size: 15px; font-weight: 800; }
+  .acx .m { fill: var(--x-muted); font-size: 12px; font-weight: 600; }
+  .acx .f { fill: var(--x-ac); font-size: 14px; font-weight: 800; }
+  .acx .node { fill: var(--x-ac); }
+  .acx .lead { stroke: var(--x-muted); stroke-width: 1; stroke-dasharray: 2 4; opacity: 0.6; fill: none; }
+  .acx .kdc { stroke: var(--x-dc); stroke-width: 2; }
+  .acx .kac { stroke: var(--x-ac); stroke-width: 2; }
+
+  /* A faint track with a streak of light moving the way power flows */
+  .acx .trk path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; opacity: 0.3; }
+  .acx .trk.dc { color: var(--x-dc); }
+  .acx .trk.ac { color: var(--x-ac); }
+  .acx .trk .s { display: none; opacity: 1; stroke-dasharray: 14 86; animation: acx-travel 2.4s linear infinite; }
+  @keyframes acx-travel { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+
+  /* Which cables carry power in each state, and which way */
+  .acx .t-pv-mppt .s, .acx .t-mppt-bat .s, .acx .t-pv-micro .s, .acx .t-micro-bus .s, .acx .t-bus-load .s { display: block; }
+  .acx[data-s='1'] .t-bat-inv .s, .acx[data-s='1'] .t-inv-bus .s { display: block; }
+  .acx[data-s='2'] .t-bat-inv .s, .acx[data-s='2'] .t-inv-bus .s { display: block; animation-direction: reverse; }
+  .acx[data-s='3'] .t-pv-mppt .s, .acx[data-s='3'] .t-mppt-bat .s { display: none; }
+  .acx[data-s='3'] .t-pv-micro .s, .acx[data-s='3'] .t-micro-bus .s { animation-duration: 4.8s; }
+
+  /* Labels that change with the state */
+  .acx .bat, .acx .mi, .acx .f, .acx .c { display: none; }
+  .acx[data-s='1'] .b1, .acx[data-s='2'] .b2, .acx[data-s='3'] .b3 { display: inline; }
+  .acx[data-s='2'] .b2 { fill: var(--x-battery); }
+  .acx[data-s='1'] .m12, .acx[data-s='2'] .m12, .acx[data-s='3'] .m3 { display: inline; }
+  .acx[data-s='1'] .f12, .acx[data-s='2'] .f12, .acx[data-s='3'] .f3 { display: inline; }
+  .acx[data-s='3'] .f3, .acx[data-s='3'] .m3 { fill: #f2994a; }
+  .acx[data-s='1'] .c1, .acx[data-s='2'] .c2, .acx[data-s='3'] .c3 { display: block; }
+
+  .acx figcaption { margin: 10px 4px 2px; }
+  .acx figcaption p { margin: 0; color: #c6cad2; font-size: 0.9rem; line-height: 1.5; }
+  .acx figcaption strong { color: var(--x-text); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .acx .trk .s { animation: none; stroke-dasharray: none; opacity: 0.9; }
+  }
+</style>
